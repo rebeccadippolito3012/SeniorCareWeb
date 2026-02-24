@@ -15,7 +15,7 @@ public partial class Prenotazione
 
     public string? EmailFamiliare { get; set; }
 
-    public string Stato { get; set; } = null!;
+    public StatoPrenotazione Stato { get; set; }
 
     public int CodServizio { get; set; }
 

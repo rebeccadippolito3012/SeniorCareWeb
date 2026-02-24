@@ -21,7 +21,8 @@ public partial class Servizio
 
     public decimal? Recensione { get; set; }
 
-    public virtual ICollection<Fornitore> Fornitores { get; set; } = new List<Fornitore>();
+    // Nuova relazione N-N tramite Gestione
+    public virtual ICollection<Gestione> Gestioni { get; set; } = new List<Gestione>();
 
     public virtual ICollection<Prenotazione> Prenotaziones { get; set; } = new List<Prenotazione>();
 }

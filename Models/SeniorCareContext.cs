@@ -23,6 +23,8 @@ public partial class SeniorCareContext : DbContext
 
     public virtual DbSet<Utente> Utentes { get; set; }
 
+    public virtual DbSet<Gestione> Gestioni { get; set; }
+
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         => optionsBuilder.UseSqlServer("Name=DefaultConnection");
 
@@ -34,29 +36,27 @@ public partial class SeniorCareContext : DbContext
 
             entity.ToTable("Fornitore");
 
-            entity.HasIndex(e => e.PartitaIvaFornitore, "UQ_Fornitore_PartitaIVA").IsUnique();
+            entity.HasIndex(e => e.PartitaIvaFornitore, "UQ_Fornitore_PartitaIVA")
+                .IsUnique();
 
             entity.Property(e => e.CodiceFiscale)
                 .HasMaxLength(16)
                 .IsUnicode(false)
                 .IsFixedLength()
                 .HasColumnName("codiceFiscale");
+
+            // ✅ bit → bool (non più HasMaxLength)
             entity.Property(e => e.Abbonamento)
-                .HasMaxLength(50)
                 .HasColumnName("abbonamento");
-            entity.Property(e => e.CodServizio).HasColumnName("codServizio");
+
             entity.Property(e => e.PartitaIvaFornitore)
                 .HasMaxLength(11)
                 .IsUnicode(false)
                 .IsFixedLength()
                 .HasColumnName("partitaIvaFornitore");
 
-            entity.HasOne(d => d.CodServizioNavigation).WithMany(p => p.Fornitores)
-                .HasForeignKey(d => d.CodServizio)
-                .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK_Fornitore_Servizio");
-
-            entity.HasOne(d => d.CodiceFiscaleNavigation).WithOne(p => p.Fornitore)
+            entity.HasOne(d => d.CodiceFiscaleNavigation)
+                .WithOne(p => p.Fornitore)
                 .HasForeignKey<Fornitore>(d => d.CodiceFiscale)
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_Fornitore_Utente");
@@ -86,8 +86,8 @@ public partial class SeniorCareContext : DbContext
                 .HasMaxLength(150)
                 .HasColumnName("indirizzoErogazione");
             entity.Property(e => e.Stato)
-                .HasMaxLength(20)
-                .HasColumnName("stato");
+                .HasColumnName("stato")
+                .HasConversion<byte>(); ;
 
             entity.HasOne(d => d.CodServizioNavigation).WithMany(p => p.Prenotaziones)
                 .HasForeignKey(d => d.CodServizio)
@@ -166,6 +166,32 @@ public partial class SeniorCareContext : DbContext
             entity.Property(e => e.Telefono)
                 .HasMaxLength(20)
                 .HasColumnName("telefono");
+        });
+
+        modelBuilder.Entity<Gestione>(entity =>
+        {
+            entity.ToTable("Gestione");
+
+            entity.HasKey(e => new { e.CodiceFiscaleFornitore, e.CodServizio });
+
+            entity.Property(e => e.CodiceFiscaleFornitore)
+                .HasMaxLength(16)
+                .IsUnicode(false)
+                .IsFixedLength()
+                .HasColumnName("codiceFiscaleFornitore");
+
+            entity.Property(e => e.CodServizio)
+                .HasColumnName("codServizio");
+
+            entity.HasOne(d => d.CodiceFiscaleFornitoreNavigation)
+                .WithMany(p => p.Gestioni)
+                .HasForeignKey(d => d.CodiceFiscaleFornitore)
+                .HasConstraintName("FK_Gestione_Fornitore");
+
+            entity.HasOne(d => d.CodServizioNavigation)
+                .WithMany(p => p.Gestioni)
+                .HasForeignKey(d => d.CodServizio)
+                .HasConstraintName("FK_Gestione_Servizio");
         });
 
         OnModelCreatingPartial(modelBuilder);
