@@ -45,7 +45,6 @@ public partial class SeniorCareContext : DbContext
                 .IsFixedLength()
                 .HasColumnName("codiceFiscale");
 
-            // ✅ bit → bool (non più HasMaxLength)
             entity.Property(e => e.Abbonamento)
                 .HasColumnName("abbonamento");
 
@@ -78,7 +77,6 @@ public partial class SeniorCareContext : DbContext
             entity.Property(e => e.DataErogazione)
                 .HasColumnType("datetime")
                 .HasColumnName("dataErogazione");
-            entity.Property(e => e.Disponibilita).HasColumnName("disponibilita");
             entity.Property(e => e.EmailFamiliare)
                 .HasMaxLength(100)
                 .HasColumnName("emailFamiliare");
@@ -118,9 +116,6 @@ public partial class SeniorCareContext : DbContext
             entity.Property(e => e.Nome)
                 .HasMaxLength(100)
                 .HasColumnName("nome");
-            entity.Property(e => e.Recensione)
-                .HasColumnType("decimal(2, 1)")
-                .HasColumnName("recensione");
             entity.Property(e => e.TariffaBase)
                 .HasColumnType("decimal(10, 2)")
                 .HasColumnName("tariffaBase");

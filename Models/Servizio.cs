@@ -19,8 +19,6 @@ public partial class Servizio
 
     public int DurataStimata { get; set; }
 
-    public decimal? Recensione { get; set; }
-
     // Nuova relazione N-N tramite Gestione
     public virtual ICollection<Gestione> Gestioni { get; set; } = new List<Gestione>();
 

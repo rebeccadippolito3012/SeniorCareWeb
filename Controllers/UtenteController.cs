@@ -1,11 +1,16 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
+﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Security.Claims;
+using System.Threading.Tasks;
 using WebApplicationSenioCare.Models;
+using WebApplicationSenioCare.ModelsDto;
+using System.Security.Claims;
 
 namespace WebApplicationSenioCare.Controllers
 {
@@ -20,102 +25,58 @@ namespace WebApplicationSenioCare.Controllers
             _context = context;
         }
 
-        // GET: api/Utente
-        [HttpGet]
-        public async Task<ActionResult<IEnumerable<Utente>>> GetUtentes()
+    
+        /*
+         * Questo metodo recupera il codiceFiscale (userID) dal JWT dell'utente loggato
+         * Grazie a userId effettua la query richiamando la stored procedure e lo passa come parametro. Permettendo di visualizzare solo i dati dell'utente loggato
+         */
+        [HttpGet("GetUser")]
+        [Authorize]
+        public async Task<ActionResult<IEnumerable<UtenteDto>>> GetUser()
         {
-            return await _context.Utentes.ToListAsync();
+            // Recuper userId (codiceFiscale) dal jwt dell'utente loggato
+            var userId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+
+            if (userId == null)
+                return Unauthorized("Claim utente non trovato nel token.");
+
+            var userIdparam = new SqlParameter("@CodiceFiscale", userId);
+            var user = await _context.Database
+                .SqlQueryRaw<UtenteDto>("EXEC GetUtente @CodiceFiscale", userIdparam)
+                .ToListAsync();
+            return user;
         }
 
-        // GET: api/Utente/5
-        [HttpGet("{id}")]
-        public async Task<ActionResult<Utente>> GetUtente(string id)
+        /*
+         * Questo metodo permette di modificare i campi di un utente
+         * In particolare Indirizzo, cittaResidenza o telefono.
+         */
+        [HttpPut("UpdateProfilo")]
+        [Authorize]
+        public async Task<ActionResult> UpdateProfilo([FromBody] UpdateProfiloUtenteDto dto)
         {
-            var utente = await _context.Utentes.FindAsync(id);
+            //recupero idUtente del jwt dell'utente loggato
+            var userId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
 
-            if (utente == null)
-            {
-                return NotFound();
-            }
+            if (userId == null)
+                return Unauthorized("Claim utente non trovato nel token.");
 
-            return utente;
+            var codiceFiscaleParam = new SqlParameter("@CodiceFiscale", userId);
+            var indirizzoParam = new SqlParameter("@Indirizzo", (object?)dto.Indirizzo ?? DBNull.Value);
+            var cittaParam = new SqlParameter("@CittaResidenza", (object?)dto.CittaResidenza ?? DBNull.Value);
+            var telefonoParam = new SqlParameter("@Telefono", (object?)dto.Telefono ?? DBNull.Value);
+
+            await _context.Database.ExecuteSqlRawAsync(
+                "EXEC UpdateProfiloUtente @CodiceFiscale, @Indirizzo, @CittaResidenza, @Telefono",
+                codiceFiscaleParam, indirizzoParam, cittaParam, telefonoParam
+            );
+
+            return Ok("Profilo aggiornato con successo.");
         }
 
-        // PUT: api/Utente/5
-        // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
-        [HttpPut("{id}")]
-        public async Task<IActionResult> PutUtente(string id, Utente utente)
-        {
-            if (id != utente.CodiceFiscale)
-            {
-                return BadRequest();
-            }
 
-            _context.Entry(utente).State = EntityState.Modified;
 
-            try
-            {
-                await _context.SaveChangesAsync();
-            }
-            catch (DbUpdateConcurrencyException)
-            {
-                if (!UtenteExists(id))
-                {
-                    return NotFound();
-                }
-                else
-                {
-                    throw;
-                }
-            }
 
-            return NoContent();
-        }
-
-        // POST: api/Utente
-        // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
-        [HttpPost]
-        public async Task<ActionResult<Utente>> PostUtente(Utente utente)
-        {
-            _context.Utentes.Add(utente);
-            try
-            {
-                await _context.SaveChangesAsync();
-            }
-            catch (DbUpdateException)
-            {
-                if (UtenteExists(utente.CodiceFiscale))
-                {
-                    return Conflict();
-                }
-                else
-                {
-                    throw;
-                }
-            }
-
-            return CreatedAtAction("GetUtente", new { id = utente.CodiceFiscale }, utente);
-        }
-
-        // DELETE: api/Utente/5
-        [HttpDelete("{id}")]
-        public async Task<IActionResult> DeleteUtente(string id)
-        {
-            var utente = await _context.Utentes.FindAsync(id);
-            if (utente == null)
-            {
-                return NotFound();
-            }
-
-            _context.Utentes.Remove(utente);
-            await _context.SaveChangesAsync();
-
-            return NoContent();
-        }
-
-        private bool UtenteExists(string id)
-        {
-            return _context.Utentes.Any(e => e.CodiceFiscale == id);
-        }
     }
-}
+
+}   

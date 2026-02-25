@@ -104,8 +104,7 @@ public class AuthController : ControllerBase  // ← ControllerBase, non Control
         {
             PartitaIvaFornitore = dto.PartitaIvaFornitore,
             Abbonamento = dto.Abbonamento,
-            CodiceFiscale = dto.CodiceFiscale,
-            CodServizio = dto.CodServizio
+            CodiceFiscale = dto.CodiceFiscale
         };
 
         _context.Fornitores.Add(fornitore);

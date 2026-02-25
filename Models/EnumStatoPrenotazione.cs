@@ -1,10 +1,9 @@
 ﻿namespace WebApplicationSenioCare.Models
 {
-    public enum StatoPrenotazione : byte
+    public enum EnumStatoPrenotazione : byte
     {
         Annullata = 0,
         InAttesa = 1,
-        Controproposta = 2,
-        Confermata = 3
+        Confermata = 2
     }
 }

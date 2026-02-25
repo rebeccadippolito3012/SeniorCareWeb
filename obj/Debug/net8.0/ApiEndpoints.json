@@ -58,16 +58,135 @@
     "ReturnTypes": []
   },
   {
-    "ContainingType": "WebApplicationSenioCare.Controllers.UtenteController",
-    "Method": "GetUtentes",
-    "RelativePath": "api/Utente",
+    "ContainingType": "WebApplicationSenioCare.Controllers.ServizioController",
+    "Method": "GetServizioByCodiceServizio",
+    "RelativePath": "api/Servizio/Dettaglio/{codServizio}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "codServizio",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "WebApplicationSenioCare.ModelsDto.ServizioDto",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "WebApplicationSenioCare.Controllers.ServizioController",
+    "Method": "RicercaServizi",
+    "RelativePath": "api/Servizio/Ricerca",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "categoria",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "citta",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "tariffaMax",
+        "Type": "System.Nullable\u00601[[System.Decimal, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Collections.Generic.IEnumerable\u00601[[WebApplicationSenioCare.ModelsDto.ServizioFornitoreDto, WebApplicationSenioCare, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "WebApplicationSenioCare.Controllers.ServizioController",
+    "Method": "GetServiziByNomeCategoria",
+    "RelativePath": "api/Servizio/RicercaNomeCategoria",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "testoRicerca",
+        "Type": "System.String",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Collections.Generic.IEnumerable\u00601[[WebApplicationSenioCare.ModelsDto.ServizioFornitoreDto, WebApplicationSenioCare, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "WebApplicationSenioCare.Controllers.ServizioController",
+    "Method": "GetServiziOrdinati",
+    "RelativePath": "api/Servizio/ServiziOrdinati",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "ordinaPer",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "direzione",
+        "Type": "System.String",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Collections.Generic.IEnumerable\u00601[[WebApplicationSenioCare.ModelsDto.ServizioFornitoreDto, WebApplicationSenioCare, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "WebApplicationSenioCare.Controllers.ServizioController",
+    "Method": "GetAllServiziConFornitori",
+    "RelativePath": "api/Servizio/TuttiServiziConFornitori",
     "HttpMethod": "GET",
     "IsController": true,
     "Order": 0,
     "Parameters": [],
     "ReturnTypes": [
       {
-        "Type": "System.Collections.Generic.IEnumerable\u00601[[WebApplicationSenioCare.Models.Utente, WebApplicationSenioCare, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "Type": "System.Collections.Generic.IEnumerable\u00601[[WebApplicationSenioCare.ModelsDto.ServizioFornitoreDto, WebApplicationSenioCare, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
         "MediaTypes": [
           "text/plain",
           "application/json",
@@ -79,47 +198,15 @@
   },
   {
     "ContainingType": "WebApplicationSenioCare.Controllers.UtenteController",
-    "Method": "PostUtente",
-    "RelativePath": "api/Utente",
-    "HttpMethod": "POST",
-    "IsController": true,
-    "Order": 0,
-    "Parameters": [
-      {
-        "Name": "utente",
-        "Type": "WebApplicationSenioCare.Models.Utente",
-        "IsRequired": true
-      }
-    ],
-    "ReturnTypes": [
-      {
-        "Type": "WebApplicationSenioCare.Models.Utente",
-        "MediaTypes": [
-          "text/plain",
-          "application/json",
-          "text/json"
-        ],
-        "StatusCode": 200
-      }
-    ]
-  },
-  {
-    "ContainingType": "WebApplicationSenioCare.Controllers.UtenteController",
-    "Method": "GetUtente",
-    "RelativePath": "api/Utente/{id}",
+    "Method": "GetUser",
+    "RelativePath": "api/Utente/GetUser",
     "HttpMethod": "GET",
     "IsController": true,
     "Order": 0,
-    "Parameters": [
-      {
-        "Name": "id",
-        "Type": "System.String",
-        "IsRequired": true
-      }
-    ],
+    "Parameters": [],
     "ReturnTypes": [
       {
-        "Type": "WebApplicationSenioCare.Models.Utente",
+        "Type": "System.Collections.Generic.IEnumerable\u00601[[WebApplicationSenioCare.ModelsDto.UtenteDto, WebApplicationSenioCare, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
         "MediaTypes": [
           "text/plain",
           "application/json",
@@ -131,36 +218,15 @@
   },
   {
     "ContainingType": "WebApplicationSenioCare.Controllers.UtenteController",
-    "Method": "PutUtente",
-    "RelativePath": "api/Utente/{id}",
+    "Method": "UpdateProfilo",
+    "RelativePath": "api/Utente/UpdateProfilo",
     "HttpMethod": "PUT",
     "IsController": true,
     "Order": 0,
     "Parameters": [
       {
-        "Name": "id",
-        "Type": "System.String",
-        "IsRequired": true
-      },
-      {
-        "Name": "utente",
-        "Type": "WebApplicationSenioCare.Models.Utente",
-        "IsRequired": true
-      }
-    ],
-    "ReturnTypes": []
-  },
-  {
-    "ContainingType": "WebApplicationSenioCare.Controllers.UtenteController",
-    "Method": "DeleteUtente",
-    "RelativePath": "api/Utente/{id}",
-    "HttpMethod": "DELETE",
-    "IsController": true,
-    "Order": 0,
-    "Parameters": [
-      {
-        "Name": "id",
-        "Type": "System.String",
+        "Name": "dto",
+        "Type": "WebApplicationSenioCare.ModelsDto.UpdateProfiloUtenteDto",
         "IsRequired": true
       }
     ],
