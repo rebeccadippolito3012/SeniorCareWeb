@@ -58,22 +58,16 @@
     "ReturnTypes": []
   },
   {
-    "ContainingType": "WebApplicationSenioCare.Controllers.ServizioController",
-    "Method": "GetServizioByCodiceServizio",
-    "RelativePath": "api/Servizio/Dettaglio/{codServizio}",
+    "ContainingType": "WebApplicationSenioCare.Controllers.FornitoreController",
+    "Method": "GetTuttiFornitori",
+    "RelativePath": "api/Fornitore/AllFornitori",
     "HttpMethod": "GET",
     "IsController": true,
     "Order": 0,
-    "Parameters": [
-      {
-        "Name": "codServizio",
-        "Type": "System.Int32",
-        "IsRequired": true
-      }
-    ],
+    "Parameters": [],
     "ReturnTypes": [
       {
-        "Type": "WebApplicationSenioCare.ModelsDto.ServizioDto",
+        "Type": "System.Collections.Generic.List\u00601[[WebApplicationSenioCare.ModelsDto.FornitoreDto, WebApplicationSenioCare, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
         "MediaTypes": [
           "text/plain",
           "application/json",
@@ -84,9 +78,154 @@
     ]
   },
   {
-    "ContainingType": "WebApplicationSenioCare.Controllers.ServizioController",
+    "ContainingType": "WebApplicationSenioCare.Controllers.FornitoreController",
+    "Method": "CercaFornitori",
+    "RelativePath": "api/Fornitore/CercaFornitore",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "citta",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "genere",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "nome",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "cognome",
+        "Type": "System.String",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Collections.Generic.List\u00601[[WebApplicationSenioCare.ModelsDto.FornitoreDto, WebApplicationSenioCare, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "WebApplicationSenioCare.Controllers.FornitoreController",
+    "Method": "GetFornitoreDettaglio",
+    "RelativePath": "api/Fornitore/DettaglioFornitore/{codiceFiscale}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "codiceFiscale",
+        "Type": "System.String",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "WebApplicationSenioCare.ModelsDto.FornitoreDto",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "WebApplicationSenioCare.Controllers.FornitoreController",
+    "Method": "IsUtenteFornitore",
+    "RelativePath": "api/Fornitore/IsUtenteFornitore/{codiceFiscale}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "codiceFiscale",
+        "Type": "System.String",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Boolean",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "WebApplicationSenioCare.Controllers.FornitoreController",
+    "Method": "GetFornitoriOrdinati",
+    "RelativePath": "api/Fornitore/Ordinati",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "ordinaPer",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "direzione",
+        "Type": "System.String",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Collections.Generic.List\u00601[[WebApplicationSenioCare.ModelsDto.FornitoreDto, WebApplicationSenioCare, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "WebApplicationSenioCare.Controllers.GestioneController",
+    "Method": "EliminaGestione",
+    "RelativePath": "api/Gestione/Elimina",
+    "HttpMethod": "DELETE",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "codiceFiscaleFornitore",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "codServizio",
+        "Type": "System.Int32",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "WebApplicationSenioCare.Controllers.GestioneController",
     "Method": "RicercaServizi",
-    "RelativePath": "api/Servizio/Ricerca",
+    "RelativePath": "api/Gestione/Ricerca",
     "HttpMethod": "GET",
     "IsController": true,
     "Order": 0,
@@ -120,9 +259,9 @@
     ]
   },
   {
-    "ContainingType": "WebApplicationSenioCare.Controllers.ServizioController",
+    "ContainingType": "WebApplicationSenioCare.Controllers.GestioneController",
     "Method": "GetServiziByNomeCategoria",
-    "RelativePath": "api/Servizio/RicercaNomeCategoria",
+    "RelativePath": "api/Gestione/RicercaNomeCategoria",
     "HttpMethod": "GET",
     "IsController": true,
     "Order": 0,
@@ -146,9 +285,35 @@
     ]
   },
   {
-    "ContainingType": "WebApplicationSenioCare.Controllers.ServizioController",
+    "ContainingType": "WebApplicationSenioCare.Controllers.GestioneController",
+    "Method": "GetServiziByFornitore",
+    "RelativePath": "api/Gestione/ServiziByFornitore/{codiceFiscale}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "codiceFiscale",
+        "Type": "System.String",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Collections.Generic.List\u00601[[WebApplicationSenioCare.ModelsDto.ServizioDto, WebApplicationSenioCare, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "WebApplicationSenioCare.Controllers.GestioneController",
     "Method": "GetServiziOrdinati",
-    "RelativePath": "api/Servizio/ServiziOrdinati",
+    "RelativePath": "api/Gestione/ServiziOrdinatiUtente",
     "HttpMethod": "GET",
     "IsController": true,
     "Order": 0,
@@ -177,9 +342,9 @@
     ]
   },
   {
-    "ContainingType": "WebApplicationSenioCare.Controllers.ServizioController",
+    "ContainingType": "WebApplicationSenioCare.Controllers.GestioneController",
     "Method": "GetAllServiziConFornitori",
-    "RelativePath": "api/Servizio/TuttiServiziConFornitori",
+    "RelativePath": "api/Gestione/TuttiServiziConFornitori",
     "HttpMethod": "GET",
     "IsController": true,
     "Order": 0,
@@ -195,6 +360,152 @@
         "StatusCode": 200
       }
     ]
+  },
+  {
+    "ContainingType": "WebApplicationSenioCare.Controllers.PrenotazioneController",
+    "Method": "AggiornaStatoPrenotazione",
+    "RelativePath": "api/Prenotazione/AggiornaStatoPrenotazione",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "codPrenotazione",
+        "Type": "System.Int32",
+        "IsRequired": false
+      },
+      {
+        "Name": "nuovoStato",
+        "Type": "System.String",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "WebApplicationSenioCare.Controllers.PrenotazioneController",
+    "Method": "GetPrenotazioniRicevute",
+    "RelativePath": "api/Prenotazione/GetPrenotazioniRicevute",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "nomeServizio",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "statoPrenotazione",
+        "Type": "System.Nullable\u00601[[System.Byte, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Collections.Generic.IEnumerable\u00601[[WebApplicationSenioCare.ModelsDto.PrenotazioneFornitoreDto, WebApplicationSenioCare, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "WebApplicationSenioCare.Controllers.ServizioController",
+    "Method": "GetServizioByCodiceServizio",
+    "RelativePath": "api/Servizio/Dettaglio/{codServizio}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "codServizio",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "WebApplicationSenioCare.ModelsDto.ServizioDto",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "WebApplicationSenioCare.Controllers.ServizioController",
+    "Method": "InserisciServizio",
+    "RelativePath": "api/Servizio/Inserisci",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "dto",
+        "Type": "WebApplicationSenioCare.ModelsDto.UpdateServizioDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "WebApplicationSenioCare.Controllers.ServizioController",
+    "Method": "GetServiziOrdinati",
+    "RelativePath": "api/Servizio/ServiziOrdinatiFornitore",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "ordinaPer",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "direzione",
+        "Type": "System.String",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Collections.Generic.IEnumerable\u00601[[WebApplicationSenioCare.ModelsDto.ServizioDto, WebApplicationSenioCare, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "WebApplicationSenioCare.Controllers.ServizioController",
+    "Method": "UpdateServizio",
+    "RelativePath": "api/Servizio/Update/{codServizio}",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "codServizio",
+        "Type": "System.Int32",
+        "IsRequired": true
+      },
+      {
+        "Name": "dto",
+        "Type": "WebApplicationSenioCare.ModelsDto.UpdateServizioDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
   },
   {
     "ContainingType": "WebApplicationSenioCare.Controllers.UtenteController",

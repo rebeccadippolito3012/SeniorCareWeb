@@ -48,7 +48,7 @@ namespace WebApplicationSenioCare.Controllers
         }
 
         /*
-         * Questo metodo permette di modificare i campi di un utente
+         * Questo metodo permette di modificare i campi di un utente/fornitore
          * In particolare Indirizzo, cittaResidenza o telefono.
          */
         [HttpPut("UpdateProfilo")]

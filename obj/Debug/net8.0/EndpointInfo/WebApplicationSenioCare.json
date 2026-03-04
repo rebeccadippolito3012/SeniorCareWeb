@@ -110,10 +110,286 @@
         }
       }
     },
-    "/api/Servizio/Ricerca": {
+    "/api/Fornitore/IsUtenteFornitore/{codiceFiscale}": {
       "get": {
         "tags": [
-          "Servizio"
+          "Fornitore"
+        ],
+        "parameters": [
+          {
+            "name": "codiceFiscale",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "boolean"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "type": "boolean"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "type": "boolean"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/Fornitore/DettaglioFornitore/{codiceFiscale}": {
+      "get": {
+        "tags": [
+          "Fornitore"
+        ],
+        "parameters": [
+          {
+            "name": "codiceFiscale",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/FornitoreDto"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FornitoreDto"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FornitoreDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/Fornitore/CercaFornitore": {
+      "get": {
+        "tags": [
+          "Fornitore"
+        ],
+        "parameters": [
+          {
+            "name": "citta",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "genere",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "nome",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "cognome",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/FornitoreDto"
+                  }
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/FornitoreDto"
+                  }
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/FornitoreDto"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/Fornitore/AllFornitori": {
+      "get": {
+        "tags": [
+          "Fornitore"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/FornitoreDto"
+                  }
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/FornitoreDto"
+                  }
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/FornitoreDto"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/Fornitore/Ordinati": {
+      "get": {
+        "tags": [
+          "Fornitore"
+        ],
+        "parameters": [
+          {
+            "name": "ordinaPer",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "direzione",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/FornitoreDto"
+                  }
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/FornitoreDto"
+                  }
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/FornitoreDto"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/Gestione/TuttiServiziConFornitori": {
+      "get": {
+        "tags": [
+          "Gestione"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ServizioFornitoreDto"
+                  }
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ServizioFornitoreDto"
+                  }
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ServizioFornitoreDto"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/Gestione/Ricerca": {
+      "get": {
+        "tags": [
+          "Gestione"
         ],
         "parameters": [
           {
@@ -172,10 +448,10 @@
         }
       }
     },
-    "/api/Servizio/ServiziOrdinati": {
+    "/api/Gestione/ServiziOrdinatiUtente": {
       "get": {
         "tags": [
-          "Servizio"
+          "Gestione"
         ],
         "parameters": [
           {
@@ -228,10 +504,10 @@
         }
       }
     },
-    "/api/Servizio/RicercaNomeCategoria": {
+    "/api/Gestione/RicercaNomeCategoria": {
       "get": {
         "tags": [
-          "Servizio"
+          "Gestione"
         ],
         "parameters": [
           {
@@ -271,6 +547,167 @@
                 }
               }
             }
+          }
+        }
+      }
+    },
+    "/api/Gestione/Elimina": {
+      "delete": {
+        "tags": [
+          "Gestione"
+        ],
+        "parameters": [
+          {
+            "name": "codiceFiscaleFornitore",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "codServizio",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/Gestione/ServiziByFornitore/{codiceFiscale}": {
+      "get": {
+        "tags": [
+          "Gestione"
+        ],
+        "parameters": [
+          {
+            "name": "codiceFiscale",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ServizioDto"
+                  }
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ServizioDto"
+                  }
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ServizioDto"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/Prenotazione/GetPrenotazioniRicevute": {
+      "get": {
+        "tags": [
+          "Prenotazione"
+        ],
+        "parameters": [
+          {
+            "name": "nomeServizio",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "statoPrenotazione",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PrenotazioneFornitoreDto"
+                  }
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PrenotazioneFornitoreDto"
+                  }
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PrenotazioneFornitoreDto"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/Prenotazione/AggiornaStatoPrenotazione": {
+      "put": {
+        "tags": [
+          "Prenotazione"
+        ],
+        "parameters": [
+          {
+            "name": "codPrenotazione",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "nuovoStato",
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/EnumStatoPrenotazione"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
           }
         }
       }
@@ -315,10 +752,28 @@
         }
       }
     },
-    "/api/Servizio/TuttiServiziConFornitori": {
+    "/api/Servizio/ServiziOrdinatiFornitore": {
       "get": {
         "tags": [
           "Servizio"
+        ],
+        "parameters": [
+          {
+            "name": "ordinaPer",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "default": "tariffa"
+            }
+          },
+          {
+            "name": "direzione",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "default": "ASC"
+            }
+          }
         ],
         "responses": {
           "200": {
@@ -328,7 +783,7 @@
                 "schema": {
                   "type": "array",
                   "items": {
-                    "$ref": "#/components/schemas/ServizioFornitoreDto"
+                    "$ref": "#/components/schemas/ServizioDto"
                   }
                 }
               },
@@ -336,7 +791,7 @@
                 "schema": {
                   "type": "array",
                   "items": {
-                    "$ref": "#/components/schemas/ServizioFornitoreDto"
+                    "$ref": "#/components/schemas/ServizioDto"
                   }
                 }
               },
@@ -344,11 +799,84 @@
                 "schema": {
                   "type": "array",
                   "items": {
-                    "$ref": "#/components/schemas/ServizioFornitoreDto"
+                    "$ref": "#/components/schemas/ServizioDto"
                   }
                 }
               }
             }
+          }
+        }
+      }
+    },
+    "/api/Servizio/Update/{codServizio}": {
+      "put": {
+        "tags": [
+          "Servizio"
+        ],
+        "parameters": [
+          {
+            "name": "codServizio",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateServizioDto"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateServizioDto"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateServizioDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/Servizio/Inserisci": {
+      "post": {
+        "tags": [
+          "Servizio"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateServizioDto"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateServizioDto"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateServizioDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
           }
         }
       }
@@ -425,6 +953,66 @@
   },
   "components": {
     "schemas": {
+      "EnumStatoPrenotazione": {
+        "enum": [
+          0,
+          1,
+          2
+        ],
+        "type": "integer",
+        "format": "int32"
+      },
+      "FornitoreDto": {
+        "type": "object",
+        "properties": {
+          "codiceFiscale": {
+            "type": "string",
+            "nullable": true
+          },
+          "nome": {
+            "type": "string",
+            "nullable": true
+          },
+          "cognome": {
+            "type": "string",
+            "nullable": true
+          },
+          "dataNascita": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "genere": {
+            "type": "string",
+            "nullable": true
+          },
+          "indirizzo": {
+            "type": "string",
+            "nullable": true
+          },
+          "cittaResidenza": {
+            "type": "string",
+            "nullable": true
+          },
+          "telefono": {
+            "type": "string",
+            "nullable": true
+          },
+          "email": {
+            "type": "string",
+            "nullable": true
+          },
+          "partitaIvaFornitore": {
+            "type": "string",
+            "nullable": true
+          },
+          "abbonamento": {
+            "type": "boolean",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
       "LoginDto": {
         "type": "object",
         "properties": {
@@ -433,6 +1021,61 @@
             "nullable": true
           },
           "password": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "PrenotazioneFornitoreDto": {
+        "type": "object",
+        "properties": {
+          "codPrenotazione": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "dataErogazione": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "indirizzoErogazione": {
+            "type": "string",
+            "nullable": true
+          },
+          "emailFamiliare": {
+            "type": "string",
+            "nullable": true
+          },
+          "stato": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "controProposta": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "codServizio": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "nomeServizio": {
+            "type": "string",
+            "nullable": true
+          },
+          "codiceFiscale": {
+            "type": "string",
+            "nullable": true
+          },
+          "nomeUtente": {
+            "type": "string",
+            "nullable": true
+          },
+          "cognomeUtente": {
+            "type": "string",
+            "nullable": true
+          },
+          "email": {
             "type": "string",
             "nullable": true
           }
@@ -639,6 +1282,38 @@
           },
           "telefono": {
             "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "UpdateServizioDto": {
+        "type": "object",
+        "properties": {
+          "nome": {
+            "type": "string",
+            "nullable": true
+          },
+          "descrizione": {
+            "type": "string",
+            "nullable": true
+          },
+          "categoria": {
+            "type": "string",
+            "nullable": true
+          },
+          "citta": {
+            "type": "string",
+            "nullable": true
+          },
+          "tariffaBase": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "durataStimata": {
+            "type": "integer",
+            "format": "int32",
             "nullable": true
           }
         },

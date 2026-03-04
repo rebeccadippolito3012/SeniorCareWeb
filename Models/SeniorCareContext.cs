@@ -74,6 +74,11 @@ public partial class SeniorCareContext : DbContext
                 .IsUnicode(false)
                 .IsFixedLength()
                 .HasColumnName("codiceFiscale");
+            entity.Property(e => e.CodiceFiscaleFornitore)   // AGGIUNTO
+                .HasMaxLength(16)
+                .IsUnicode(false)
+                .IsFixedLength()
+                .HasColumnName("codiceFiscaleFornitore");
             entity.Property(e => e.DataErogazione)
                 .HasColumnType("datetime")
                 .HasColumnName("dataErogazione");
@@ -83,16 +88,25 @@ public partial class SeniorCareContext : DbContext
             entity.Property(e => e.IndirizzoErogazione)
                 .HasMaxLength(150)
                 .HasColumnName("indirizzoErogazione");
+            entity.Property(e => e.ControProposta)           // AGGIUNTO (mancava)
+                .HasColumnType("datetime")
+                .HasColumnName("controProposta");
             entity.Property(e => e.Stato)
                 .HasColumnName("stato")
-                .HasConversion<byte>(); ;
+                .HasConversion<byte>();
 
-            entity.HasOne(d => d.CodServizioNavigation).WithMany(p => p.Prenotaziones)
-                .HasForeignKey(d => d.CodServizio)
-                .HasConstraintName("FK_Prenotazione_Servizio");
+            // RIMOSSA: FK diretta verso Servizio
+            // AGGIUNTA: FK composita verso Gestione
+            entity.HasOne(d => d.GestioneNavigation)
+                .WithMany(g => g.Prenotaziones)
+                .HasForeignKey(d => new { d.CodiceFiscaleFornitore, d.CodServizio })
+                .OnDelete(DeleteBehavior.NoAction)
+                .HasConstraintName("FK_Prenotazione_Gestione");
 
-            entity.HasOne(d => d.CodiceFiscaleNavigation).WithMany(p => p.Prenotaziones)
+            entity.HasOne(d => d.CodiceFiscaleNavigation)
+                .WithMany(p => p.Prenotaziones)
                 .HasForeignKey(d => d.CodiceFiscale)
+                .OnDelete(DeleteBehavior.Cascade)
                 .HasConstraintName("FK_Prenotazione_Utente");
         });
 
