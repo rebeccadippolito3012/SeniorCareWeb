@@ -712,6 +712,180 @@
         }
       }
     },
+    "/api/Prenotazione/OrdinaPrenotazioniByDataFornitore": {
+      "get": {
+        "tags": [
+          "Prenotazione"
+        ],
+        "parameters": [
+          {
+            "name": "ordine",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "default": "ASC"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PrenotazioniOrdinateDto"
+                  }
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PrenotazioniOrdinateDto"
+                  }
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PrenotazioniOrdinateDto"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/Prenotazione/CreaPrenotazione": {
+      "post": {
+        "tags": [
+          "Prenotazione"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreaPrenotazioneDto"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreaPrenotazioneDto"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreaPrenotazioneDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/Prenotazione/GetPrenotazioniEffettuateUtente": {
+      "get": {
+        "tags": [
+          "Prenotazione"
+        ],
+        "parameters": [
+          {
+            "name": "nomeServizio",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PrenotazioniUtenteDto"
+                  }
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PrenotazioniUtenteDto"
+                  }
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PrenotazioniUtenteDto"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/Prenotazione/OrdinaPrenotazioniUtente": {
+      "get": {
+        "tags": [
+          "Prenotazione"
+        ],
+        "parameters": [
+          {
+            "name": "ordine",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "default": "ASC"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PrenotazioniUtenteDto"
+                  }
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PrenotazioniUtenteDto"
+                  }
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PrenotazioniUtenteDto"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/Servizio/Dettaglio/{codServizio}": {
       "get": {
         "tags": [
@@ -953,6 +1127,32 @@
   },
   "components": {
     "schemas": {
+      "CreaPrenotazioneDto": {
+        "type": "object",
+        "properties": {
+          "dataErogazione": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "indirizzoErogazione": {
+            "type": "string",
+            "nullable": true
+          },
+          "emailFamiliare": {
+            "type": "string",
+            "nullable": true
+          },
+          "codServizio": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "codiceFiscaleFornitore": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
       "EnumStatoPrenotazione": {
         "enum": [
           0,
@@ -1076,6 +1276,124 @@
             "nullable": true
           },
           "email": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "PrenotazioniOrdinateDto": {
+        "type": "object",
+        "properties": {
+          "codPrenotazione": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "dataErogazione": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "indirizzoErogazione": {
+            "type": "string",
+            "nullable": true
+          },
+          "emailFamiliare": {
+            "type": "string",
+            "nullable": true
+          },
+          "stato": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "controProposta": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "nomeServizio": {
+            "type": "string",
+            "nullable": true
+          },
+          "descrizione": {
+            "type": "string",
+            "nullable": true
+          },
+          "categoria": {
+            "type": "string",
+            "nullable": true
+          },
+          "nomeCliente": {
+            "type": "string",
+            "nullable": true
+          },
+          "cognome": {
+            "type": "string",
+            "nullable": true
+          },
+          "email": {
+            "type": "string",
+            "nullable": true
+          },
+          "codiceFiscale": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "PrenotazioniUtenteDto": {
+        "type": "object",
+        "properties": {
+          "codPrenotazione": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "dataErogazione": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "indirizzoErogazione": {
+            "type": "string",
+            "nullable": true
+          },
+          "emailFamiliare": {
+            "type": "string",
+            "nullable": true
+          },
+          "stato": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "controProposta": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "nomeServizio": {
+            "type": "string",
+            "nullable": true
+          },
+          "descrizione": {
+            "type": "string",
+            "nullable": true
+          },
+          "categoria": {
+            "type": "string",
+            "nullable": true
+          },
+          "nomeFornitore": {
+            "type": "string",
+            "nullable": true
+          },
+          "cognomeFornitore": {
+            "type": "string",
+            "nullable": true
+          },
+          "emailFornitore": {
+            "type": "string",
+            "nullable": true
+          },
+          "codiceFiscaleFornitore": {
             "type": "string",
             "nullable": true
           }

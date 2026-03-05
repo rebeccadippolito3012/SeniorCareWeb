@@ -384,6 +384,48 @@
   },
   {
     "ContainingType": "WebApplicationSenioCare.Controllers.PrenotazioneController",
+    "Method": "CreaPrenotazione",
+    "RelativePath": "api/Prenotazione/CreaPrenotazione",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "dto",
+        "Type": "WebApplicationSenioCare.ModelsDto.CreaPrenotazioneDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "WebApplicationSenioCare.Controllers.PrenotazioneController",
+    "Method": "GetPrenotazioniUtente",
+    "RelativePath": "api/Prenotazione/GetPrenotazioniEffettuateUtente",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "nomeServizio",
+        "Type": "System.String",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Collections.Generic.IEnumerable\u00601[[WebApplicationSenioCare.ModelsDto.PrenotazioniUtenteDto, WebApplicationSenioCare, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "WebApplicationSenioCare.Controllers.PrenotazioneController",
     "Method": "GetPrenotazioniRicevute",
     "RelativePath": "api/Prenotazione/GetPrenotazioniRicevute",
     "HttpMethod": "GET",
@@ -404,6 +446,58 @@
     "ReturnTypes": [
       {
         "Type": "System.Collections.Generic.IEnumerable\u00601[[WebApplicationSenioCare.ModelsDto.PrenotazioneFornitoreDto, WebApplicationSenioCare, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "WebApplicationSenioCare.Controllers.PrenotazioneController",
+    "Method": "OrdinaPrenotazioniByData",
+    "RelativePath": "api/Prenotazione/OrdinaPrenotazioniByDataFornitore",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "ordine",
+        "Type": "System.String",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Collections.Generic.IEnumerable\u00601[[WebApplicationSenioCare.ModelsDto.PrenotazioniOrdinateDto, WebApplicationSenioCare, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "WebApplicationSenioCare.Controllers.PrenotazioneController",
+    "Method": "OrdinaPrenotazioniUtente",
+    "RelativePath": "api/Prenotazione/OrdinaPrenotazioniUtente",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "ordine",
+        "Type": "System.String",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Collections.Generic.IEnumerable\u00601[[WebApplicationSenioCare.ModelsDto.PrenotazioniUtenteDto, WebApplicationSenioCare, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
         "MediaTypes": [
           "text/plain",
           "application/json",
