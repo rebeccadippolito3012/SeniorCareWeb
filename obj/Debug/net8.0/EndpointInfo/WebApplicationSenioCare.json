@@ -703,6 +703,14 @@
             "schema": {
               "$ref": "#/components/schemas/EnumStatoPrenotazione"
             }
+          },
+          {
+            "name": "controProposta",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
           }
         ],
         "responses": {

@@ -7,8 +7,8 @@
       "RelativeMoniker": "D:0:0:{9F8758FF-6389-455F-81DD-1246869063A6}|WebApplicationSenioCare.csproj|solutionrelative:controllers\\prenotazionecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{9F8758FF-6389-455F-81DD-1246869063A6}|WebApplicationSenioCare.csproj|c:\\users\\lenovo\\source\\repos\\webapplicationseniocare\\modelsdto\\prenotazioniordinatedto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{9F8758FF-6389-455F-81DD-1246869063A6}|WebApplicationSenioCare.csproj|solutionrelative:modelsdto\\prenotazioniordinatedto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{9F8758FF-6389-455F-81DD-1246869063A6}|WebApplicationSenioCare.csproj|c:\\users\\lenovo\\source\\repos\\webapplicationseniocare\\models\\enumstatoprenotazione.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9F8758FF-6389-455F-81DD-1246869063A6}|WebApplicationSenioCare.csproj|solutionrelative:models\\enumstatoprenotazione.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -23,14 +23,14 @@
             {
               "$type": "Document",
               "DocumentIndex": 1,
-              "Title": "PrenotazioniOrdinateDto.cs",
-              "DocumentMoniker": "C:\\Users\\Lenovo\\source\\repos\\WebApplicationSenioCare\\ModelsDto\\PrenotazioniOrdinateDto.cs",
-              "RelativeDocumentMoniker": "ModelsDto\\PrenotazioniOrdinateDto.cs",
-              "ToolTip": "C:\\Users\\Lenovo\\source\\repos\\WebApplicationSenioCare\\ModelsDto\\PrenotazioniOrdinateDto.cs",
-              "RelativeToolTip": "ModelsDto\\PrenotazioniOrdinateDto.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAA3AAAAAAAAAA==",
+              "Title": "EnumStatoPrenotazione.cs",
+              "DocumentMoniker": "C:\\Users\\Lenovo\\source\\repos\\WebApplicationSenioCare\\Models\\EnumStatoPrenotazione.cs",
+              "RelativeDocumentMoniker": "Models\\EnumStatoPrenotazione.cs",
+              "ToolTip": "C:\\Users\\Lenovo\\source\\repos\\WebApplicationSenioCare\\Models\\EnumStatoPrenotazione.cs",
+              "RelativeToolTip": "Models\\EnumStatoPrenotazione.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-03-05T14:05:13.104Z",
+              "WhenOpened": "2026-03-06T11:55:22.682Z",
               "EditorCaption": ""
             },
             {
@@ -39,11 +39,11 @@
               "Title": "PrenotazioneController.cs",
               "DocumentMoniker": "C:\\Users\\Lenovo\\source\\repos\\WebApplicationSenioCare\\Controllers\\PrenotazioneController.cs",
               "RelativeDocumentMoniker": "Controllers\\PrenotazioneController.cs",
-              "ToolTip": "C:\\Users\\Lenovo\\source\\repos\\WebApplicationSenioCare\\Controllers\\PrenotazioneController.cs*",
-              "RelativeToolTip": "Controllers\\PrenotazioneController.cs*",
-              "ViewState": "AgIAAKsAAAAAAAAAAAAkwK0AAABtAAAAAAAAAA==",
+              "ToolTip": "C:\\Users\\Lenovo\\source\\repos\\WebApplicationSenioCare\\Controllers\\PrenotazioneController.cs",
+              "RelativeToolTip": "Controllers\\PrenotazioneController.cs",
+              "ViewState": "AgIAAAsAAAAAAAAAAAAAAEEAAAAuAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-03-04T08:48:09.961Z",
+              "WhenOpened": "2026-03-06T09:49:54.277Z",
               "EditorCaption": ""
             }
           ]

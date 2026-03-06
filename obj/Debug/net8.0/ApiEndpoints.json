@@ -363,7 +363,7 @@
   },
   {
     "ContainingType": "WebApplicationSenioCare.Controllers.PrenotazioneController",
-    "Method": "AggiornaStatoPrenotazione",
+    "Method": "AggiornaStatoPrenotazioneif",
     "RelativePath": "api/Prenotazione/AggiornaStatoPrenotazione",
     "HttpMethod": "PUT",
     "IsController": true,
@@ -377,6 +377,11 @@
       {
         "Name": "nuovoStato",
         "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "controProposta",
+        "Type": "System.Nullable\u00601[[System.DateTime, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
         "IsRequired": false
       }
     ],

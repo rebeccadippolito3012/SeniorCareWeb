@@ -65,64 +65,37 @@ namespace WebApplicationSenioCare.Controllers
          */
         [HttpPut("AggiornaStatoPrenotazione")]
         [Authorize]
-        public async Task<ActionResult> AggiornaStatoPrenotazione(int codPrenotazione, EnumStatoPrenotazione nuovoStato)
+        public async Task<ActionResult> AggiornaStatoPrenotazioneif(int codPrenotazione, EnumStatoPrenotazione nuovoStato,DateTime? controProposta)
         {
-            // CF preso dal token
-            var codiceFiscaleFornitore = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
-
-            if (codiceFiscaleFornitore == null)
-                return Unauthorized("Claim utente non trovato nel token.");
-
-            // recupera la prenotazione
             var prenotazione = await _context.Prenotaziones
-                .FirstOrDefaultAsync(p => p.CodPrenotazione == codPrenotazione
-                                       && p.CodiceFiscaleFornitore == codiceFiscaleFornitore);
+                .FirstOrDefaultAsync(p => p.CodPrenotazione == codPrenotazione);
 
             if (prenotazione == null)
-                return NotFound("Prenotazione non trovata o non appartiene a questo fornitore.");
+                return NotFound("Prenotazione non trovata");
 
-            // aggiorna lo stato
-            prenotazione.Stato = nuovoStato;
+            // Se il fornitore inserisce una controproposta
+            if (controProposta.HasValue)
+            {
+                prenotazione.ControProposta = controProposta.Value;
+                prenotazione.Stato = EnumStatoPrenotazione.InAttesa; // stato 1
+            }
+            else
+            {
+                // SE accettazione con controproposta già presente
+                if (prenotazione.Stato == EnumStatoPrenotazione.InAttesa
+                    && nuovoStato == EnumStatoPrenotazione.Confermata
+                    && prenotazione.ControProposta != null)
+                {
+                    prenotazione.DataErogazione = prenotazione.ControProposta.Value;
+                }
+
+                prenotazione.Stato = nuovoStato;
+            }
 
             await _context.SaveChangesAsync();
 
             return Ok("Stato prenotazione aggiornato.");
         }
-
-
-        //[HttpPut("AggiornaStatoPrenotazione")]
-        //[Authorize]
-        //public async Task<ActionResult> AggiornaStatoPrenotazione(int codPrenotazione, EnumStatoPrenotazione nuovoStato)
-        //{
-        //    // CF preso dal token
-        //    var codiceFiscaleFornitore = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
-
-        //    if (codiceFiscaleFornitore == null)
-        //        return Unauthorized("Claim utente non trovato nel token.");
-
-        //    // recupera la prenotazione
-        //    var prenotazione = await _context.Prenotaziones
-        //        .FirstOrDefaultAsync(p => p.CodPrenotazione == codPrenotazione
-        //                               && p.CodiceFiscaleFornitore == codiceFiscaleFornitore);
-
-        //    if (prenotazione == null)
-        //        return NotFound("Prenotazione non trovata o non appartiene a questo fornitore.");
-
-        //    // SE accettazione con controproposta
-        //    if (prenotazione.Stato == EnumStatoPrenotazione.InAttesa
-        //        && nuovoStato == EnumStatoPrenotazione.Accettata
-        //        && prenotazione.ControProposta != null)
-        //    {
-        //        prenotazione.DataErogazione = prenotazione.ControProposta.Value;
-        //    }
-
-        //    // aggiorna lo stato
-        //    prenotazione.Stato = nuovoStato;
-
-        //    await _context.SaveChangesAsync();
-
-        //    return Ok("Stato prenotazione aggiornato.");
-        //}
 
         /*
          * Metodo che restituisce le prenotazioni (vista fornitore) ordinate per data erogazione
