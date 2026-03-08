@@ -1,9 +1,10 @@
-﻿using System;
-using System.Linq;
-using System.Threading.Tasks;
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
+using System;
+using System.Linq;
+using System.Security.Claims;
+using System.Threading.Tasks;
 using WebApplicationSenioCare.Models;
 using WebApplicationSenioCare.ModelsDto;
 
@@ -24,9 +25,12 @@ namespace WebApplicationSenioCare.Controllers
          * Verifica se un utente (codice fiscale) è anche un fornitore.
          * Ritorna true/false.
          */
-        [HttpGet("IsUtenteFornitore/{codiceFiscale}")]
-        public async Task<ActionResult<bool>> IsUtenteFornitore(string codiceFiscale)
+        [HttpGet("IsUtenteFornitore/")]
+        public async Task<ActionResult<bool>> IsUtenteFornitore()
         {
+            // Recuper userId (codiceFiscale) dal jwt dell'utente loggato
+            var codiceFiscale = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+
             if (string.IsNullOrWhiteSpace(codiceFiscale))
                 return BadRequest("Codice fiscale mancante.");
 
@@ -51,9 +55,12 @@ namespace WebApplicationSenioCare.Controllers
         /**
          * Ritorna tutti i dati del fornitore (con anagrafica utente) dato un codice fiscale
          */
-        [HttpGet("DettaglioFornitore/{codiceFiscale}")]
-        public async Task<ActionResult<FornitoreDto>> GetFornitoreDettaglio(string codiceFiscale)
+        [HttpGet("DettaglioFornitore/")]
+        public async Task<ActionResult<FornitoreDto>> GetFornitoreDettaglio()
         {
+            // Recuper userId (codiceFiscale) dal jwt dell'utente loggato
+            var codiceFiscale = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+
             if (string.IsNullOrWhiteSpace(codiceFiscale))
                 return BadRequest("Codice fiscale mancante.");
 

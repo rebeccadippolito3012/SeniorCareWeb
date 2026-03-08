@@ -110,20 +110,10 @@
         }
       }
     },
-    "/api/Fornitore/IsUtenteFornitore/{codiceFiscale}": {
+    "/api/Fornitore/IsUtenteFornitore": {
       "get": {
         "tags": [
           "Fornitore"
-        ],
-        "parameters": [
-          {
-            "name": "codiceFiscale",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
         ],
         "responses": {
           "200": {
@@ -149,20 +139,10 @@
         }
       }
     },
-    "/api/Fornitore/DettaglioFornitore/{codiceFiscale}": {
+    "/api/Fornitore/DettaglioFornitore": {
       "get": {
         "tags": [
           "Fornitore"
-        ],
-        "parameters": [
-          {
-            "name": "codiceFiscale",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
         ],
         "responses": {
           "200": {

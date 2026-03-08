@@ -121,17 +121,11 @@
   {
     "ContainingType": "WebApplicationSenioCare.Controllers.FornitoreController",
     "Method": "GetFornitoreDettaglio",
-    "RelativePath": "api/Fornitore/DettaglioFornitore/{codiceFiscale}",
+    "RelativePath": "api/Fornitore/DettaglioFornitore",
     "HttpMethod": "GET",
     "IsController": true,
     "Order": 0,
-    "Parameters": [
-      {
-        "Name": "codiceFiscale",
-        "Type": "System.String",
-        "IsRequired": true
-      }
-    ],
+    "Parameters": [],
     "ReturnTypes": [
       {
         "Type": "WebApplicationSenioCare.ModelsDto.FornitoreDto",
@@ -147,17 +141,11 @@
   {
     "ContainingType": "WebApplicationSenioCare.Controllers.FornitoreController",
     "Method": "IsUtenteFornitore",
-    "RelativePath": "api/Fornitore/IsUtenteFornitore/{codiceFiscale}",
+    "RelativePath": "api/Fornitore/IsUtenteFornitore",
     "HttpMethod": "GET",
     "IsController": true,
     "Order": 0,
-    "Parameters": [
-      {
-        "Name": "codiceFiscale",
-        "Type": "System.String",
-        "IsRequired": true
-      }
-    ],
+    "Parameters": [],
     "ReturnTypes": [
       {
         "Type": "System.Boolean",
