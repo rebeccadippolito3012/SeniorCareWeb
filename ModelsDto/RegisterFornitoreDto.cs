@@ -19,6 +19,6 @@
         // Dati fornitore (obbligatori solo per questa registrazione)
         public string PartitaIvaFornitore { get; set; } = null!;
         public bool Abbonamento { get; set; }
-        public int CodServizio { get; set; }
+        
     }
 }

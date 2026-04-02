@@ -75,13 +75,6 @@ public class AuthController : ControllerBase  // ← ControllerBase, non Control
         if (partitaIvaEsisteGia)
             return BadRequest(new { messaggio = "Partita IVA già registrata" });
 
-        // Controlla se il servizio selezionato esiste nel database
-        bool servizioEsiste = _context.Servizios
-            .Any(s => s.CodServizio == dto.CodServizio);
-
-        if (!servizioEsiste)
-            return BadRequest(new { messaggio = "Servizio non trovato" });
-
         // Crea prima l'utente
         var utente = new Utente
         {

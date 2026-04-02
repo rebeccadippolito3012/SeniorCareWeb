@@ -1483,10 +1483,6 @@
           },
           "abbonamento": {
             "type": "boolean"
-          },
-          "codServizio": {
-            "type": "integer",
-            "format": "int32"
           }
         },
         "additionalProperties": false

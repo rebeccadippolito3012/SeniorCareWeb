@@ -1,0 +1,43 @@
+/* ============================================================
+   index.css — Stili globali per Senior Care
+   Abbiamo rimosso tutto quello che interferiva con Tailwind:
+   - body non ha più display:flex che restringeva la pagina
+   - button non ha più background-color fissa che nascondeva il testo
+   - color non è più bianco fisso (causava testo invisibile)
+   ============================================================ */
+
+/* Importa Tailwind CSS — DEVE restare per primo */
+@import "tailwindcss";
+
+/* Reset base — rimuove margini e padding di default del browser */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Body — occupa tutto lo schermo senza forzare flex */
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  /* NON mettiamo display:flex qui — ogni pagina gestisce il proprio layout */
+}
+
+/* Migliora la resa del testo */
+:root {
+  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  /* NON impostiamo color fisso — lo gestisce Tailwind pagina per pagina */
+}
+
+/* Reset bottoni — non sovrascriviamo i colori di Tailwind */
+button {
+  font-family: inherit;
+  cursor: pointer;
+  /* NON mettiamo background-color fisso — lo gestisce Tailwind */
+}

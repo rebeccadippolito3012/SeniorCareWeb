@@ -19,6 +19,28 @@ namespace WebApplicationSenioCare
             builder.Services.AddEndpointsApiExplorer();
 
             // -----------------------------------------------
+            // CORS — permette al frontend React (localhost:5173)
+            // di fare chiamate al backend .NET (localhost:7259)
+            // Senza questo il browser blocca tutte le richieste!
+            // -----------------------------------------------
+            builder.Services.AddCors(options =>
+            {
+                options.AddPolicy("FrontendPolicy", policy =>
+                {
+                    policy
+                        // Indirizzo del frontend React — Vite usa la porta 5173
+                        .WithOrigins("http://localhost:5173")
+                        // Permette tutti i metodi HTTP (GET, POST, PUT, DELETE ecc.)
+                        .AllowAnyMethod()
+                        // Permette tutti gli header (Content-Type, Authorization ecc.)
+                        .AllowAnyHeader()
+                        // Permette l'invio di cookie e credenziali
+                        // Necessario perché usiamo credentials: "include" nel fetch
+                        .AllowCredentials();
+                });
+            });
+
+            // -----------------------------------------------
             // Swagger con supporto JWT
             // -----------------------------------------------
             builder.Services.AddSwaggerGen(options =>
@@ -99,6 +121,10 @@ namespace WebApplicationSenioCare
             }
 
             app.UseHttpsRedirection();
+
+            // IMPORTANTE: UseCors deve stare PRIMA di UseAuthentication
+            // e PRIMA di MapControllers — altrimenti non funziona!
+            app.UseCors("FrontendPolicy");
 
             // IMPORTANTE: Authentication deve stare PRIMA di Authorization
             app.UseAuthentication();
