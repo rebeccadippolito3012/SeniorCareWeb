@@ -4,14 +4,14 @@
 // Usa CSS grid per stabilità invece di position absolute
 // ============================================================
 
-import Navbar from "../components/Navbar";
+import NavbarAdattiva from "../components/NavbarAdattiva";
 import Footer from "../components/Footer";
 
 function ChiSiamo() {
   return (
     <div className="min-h-screen bg-[#f0f4e8] flex flex-col">
 
-      <Navbar />
+      <NavbarAdattiva />
 
       <main className="flex-1 flex flex-col items-center px-10 py-16 gap-16">
 

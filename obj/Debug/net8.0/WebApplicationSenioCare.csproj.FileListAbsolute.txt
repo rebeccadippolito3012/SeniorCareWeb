@@ -512,3 +512,5 @@ C:\Users\Rebecca\Desktop\SeniorCare\obj\Debug\net8.0\refint\WebApplicationSenioC
 C:\Users\Rebecca\Desktop\SeniorCare\obj\Debug\net8.0\WebApplicationSenioCare.pdb
 C:\Users\Rebecca\Desktop\SeniorCare\obj\Debug\net8.0\WebApplicationSenioCare.genruntimeconfig.cache
 C:\Users\Rebecca\Desktop\SeniorCare\obj\Debug\net8.0\ref\WebApplicationSenioCare.dll
+C:\Users\Rebecca\Desktop\SeniorCare\bin\Debug\net8.0\front-end\package-lock.json
+C:\Users\Rebecca\Desktop\SeniorCare\bin\Debug\net8.0\front-end\package.json

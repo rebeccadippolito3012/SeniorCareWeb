@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Authorization;
+// Importa le classi base per creare controller e gestire richieste HTTP
 using Microsoft.AspNetCore.Mvc;
 using WebApplicationSenioCare.ModelsDto;
 using WebApplicationSenioCare.Models;
@@ -6,16 +7,28 @@ using WebApplicationSenioCare.Services;
 
 namespace WebApplicationSenioCare.Controllers;
 
+
+// Indica che questa classe è un controller API
+// ASP.NET Core gestisce automaticamente validazioni e binding dei dati
 [ApiController]
+
+// Imposta la route base del controller
+// Tutte le rotte qui dentro inizieranno con /api/auth
 [Route("api/auth")]
+
+// Definisce il controller AuthController
+// Eredita da ControllerBase perché è un'API e non deve restituire viste HTML
 public class AuthController : ControllerBase  // ← ControllerBase, non Controller
 {
-    private readonly SeniorCareContext _context;
-    private readonly JwtService _jwtService;
+    private readonly SeniorCareContext _context;  // Campo privato che contiene il DbContext serve per accedere al DB
+    private readonly JwtService _jwtService;  // Campo privato che contiene il servizio per generare token JWT
 
+
+    // Costruttore del controller
+    // Riceve dal sistema di dependency injection il DbContext e il JwtService
     public AuthController(SeniorCareContext context, JwtService jwtService)
     {
-        _context = context;
+        _context = context;  // Salva il DbContext nel campo privato
         _jwtService = jwtService;
     }
 
@@ -23,7 +36,10 @@ public class AuthController : ControllerBase  // ← ControllerBase, non Control
     // REGISTRAZIONE
     // POST /api/auth/register
     // -------------------------------------------------------
-    [HttpPost("register")]
+    [HttpPost("register")]  // Questo metodo risponde a una richiesta POST su /api/auth/register
+
+    // Metodo per registrare un nuovo utente
+    // Riceve i dati dal body della richiesta e li salva in dto
     public async Task<IActionResult> Register([FromBody] RegisterDto dto)
     {
         // Controlla se esiste già un utente con la stessa email o CF
@@ -45,10 +61,14 @@ public class AuthController : ControllerBase  // ← ControllerBase, non Control
             CittaResidenza = dto.CittaResidenza,
             Telefono = dto.Telefono,
             Email = dto.Email,
-            PasswordHash = BCrypt.Net.BCrypt.HashPassword(dto.Password)
+            PasswordHash = BCrypt.Net.BCrypt.HashPassword(dto.Password) // Non salva la password in chiaro
+            // La trasforma in un hash sicuro usando BCrypt
         };
-
+        // Aggiunge il nuovo utente al DbContext
+        // Per ora è solo in memoria, non ancora nel database
         _context.Utentes.Add(utente);
+
+        // Salva davvero il nuovo utente nel database in modo asincrono
         await _context.SaveChangesAsync();
 
         return Ok(new { messaggio = "Registrazione avvenuta con successo" });

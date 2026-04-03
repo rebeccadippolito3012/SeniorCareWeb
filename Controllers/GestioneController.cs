@@ -213,7 +213,7 @@ namespace WebApplicationSenioCare.Controllers
                 .ToListAsync();
 
             if (servizi == null || servizi.Count == 0)
-                return NotFound("Nessun servizio trovato per questo fornitore.");
+                return Ok(new List<ServizioDto>());
 
             return Ok(servizi);
         }

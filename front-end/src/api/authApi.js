@@ -12,12 +12,19 @@ const BASE_URL = "https://localhost:7259";
 // Restituisce gli header con il token JWT
 // Usata in tutte le chiamate che richiedono autenticazione
 // ─────────────────────────────────────────────────────────
+// Header per GET (senza Content-Type — il backend ASP.NET lo rifiuta nelle GET)
 const getAuthHeader = () => {
-  // Prendiamo il token salvato nel sessionStorage dopo il login
+  const token = sessionStorage.getItem("token");
+  return {
+    "Authorization": token ? `Bearer ${token}` : "",
+  };
+};
+
+// Header per POST / PUT / DELETE con body JSON
+const getAuthHeaderJson = () => {
   const token = sessionStorage.getItem("token");
   return {
     "Content-Type": "application/json",
-    // Se il token esiste lo aggiungiamo nell'header Authorization
     "Authorization": token ? `Bearer ${token}` : "",
   };
 };
@@ -31,7 +38,7 @@ const getAuthHeader = () => {
 export const login = async (email, password) => {
   const response = await fetch(`${BASE_URL}/api/auth/login`, {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers: { "Content-Type": "application/json" }, // login non ha token ancora
     body: JSON.stringify({ email, password }),
   });
 
@@ -39,10 +46,8 @@ export const login = async (email, password) => {
     throw new Error("Credenziali errate. Riprova.");
   }
 
-  // Il backend manda { token: "eyJhb..." }
   const data = await response.json();
 
-  // Salviamo il token — si svuota alla chiusura del browser
   sessionStorage.setItem("token", data.token);
   sessionStorage.setItem("loggato", "true");
 
@@ -65,7 +70,6 @@ export const isFornitore = async () => {
     throw new Error("Errore nel controllo del ruolo utente.");
   }
 
-  // Il backend restituisce "true" o "false" come testo semplice
   const testo = await response.text();
   return testo === "true";
 };
@@ -128,15 +132,14 @@ export const logout = async () => {
   try {
     await fetch(`${BASE_URL}/api/auth/logout`, {
       method: "POST",
-      headers: getAuthHeader(),
+      headers: getAuthHeaderJson(),
     });
   } catch {
     // Anche se il backend fallisce, facciamo logout lato frontend
   } finally {
-    // Rimuoviamo sempre token e flag dal sessionStorage
     sessionStorage.removeItem("token");
     sessionStorage.removeItem("loggato");
-    // Torniamo alla pagina di benvenuto
+    sessionStorage.removeItem("tipoUtente");
     window.location.href = "/";
   }
 };
@@ -158,7 +161,6 @@ export const getUser = async () => {
     throw new Error("Errore nel caricamento del profilo utente.");
   }
 
-  // Il backend restituisce un array — prendiamo il primo elemento
   const data = await response.json();
   return Array.isArray(data) ? data[0] : data;
 };
@@ -172,7 +174,7 @@ export const getUser = async () => {
 export const updateProfilo = async (dati) => {
   const response = await fetch(`${BASE_URL}/api/Utente/UpdateProfilo`, {
     method: "PUT",
-    headers: getAuthHeader(),
+    headers: getAuthHeaderJson(),
     body: JSON.stringify({
       indirizzo: dati.indirizzo,
       cittaResidenza: dati.cittaResidenza,
@@ -188,10 +190,179 @@ export const updateProfilo = async (dati) => {
 };
 
 // ─────────────────────────────────────────────────────────
+// FUNZIONE: getFornitore
+// Carica il profilo completo del fornitore loggato
+// API: GET /api/Fornitore/DettaglioFornitore
+// Restituisce: { codiceFiscale, nome, cognome, email,
+//   indirizzo, cittaResidenza, telefono,
+//   partitaIvaFornitore, abbonamento }
+// ─────────────────────────────────────────────────────────
+export const getFornitore = async () => {
+  const response = await fetch(`${BASE_URL}/api/Fornitore/DettaglioFornitore`, {
+    method: "GET",
+    headers: getAuthHeader(),
+  });
+
+  if (!response.ok) {
+    throw new Error("Errore nel caricamento del profilo fornitore.");
+  }
+
+  const testo = await response.text();
+  return JSON.parse(testo);
+};
+
+// ─────────────────────────────────────────────────────────
+// FUNZIONE: getServiziFornitore
+// Recupera tutti i servizi pubblicati dal fornitore loggato
+// Prima prende il codiceFiscale dal profilo, poi chiama l'API corretta
+// API: GET /api/Gestione/ServiziByFornitore/{codiceFiscale}
+// Restituisce array di servizi:
+// { codServizio, nomeServizio, descrizione, categoria,
+//   cittaErogazione, tariffaBase, durataStimata }
+// ─────────────────────────────────────────────────────────
+export const getServiziFornitore = async () => {
+  const profilo = await getFornitore();
+  const codiceFiscale = profilo?.codiceFiscale;
+
+  if (!codiceFiscale) {
+    throw new Error("Codice fiscale fornitore non trovato.");
+  }
+
+  const response = await fetch(
+    `${BASE_URL}/api/Gestione/ServiziByFornitore/${encodeURIComponent(codiceFiscale)}`,
+    {
+      method: "GET",
+      headers: getAuthHeader(),
+    }
+  );
+
+  if (!response.ok) {
+    throw new Error("Errore nel caricamento dei servizi.");
+  }
+
+  const testo = await response.text();
+  return JSON.parse(testo);
+};
+
+// ─────────────────────────────────────────────────────────
+// FUNZIONE: creaServizio
+// Pubblica un nuovo servizio del fornitore
+// API: POST /api/Fornitore/CreaServizio
+// Accetta: { nomeServizio, descrizione, categoria,
+//            cittaErogazione, tariffaBase, durataStimata }
+// ─────────────────────────────────────────────────────────
+export const creaServizio = async (dati) => {
+  const response = await fetch(`${BASE_URL}/api/Fornitore/CreaServizio`, {
+    method: "POST",
+    headers: getAuthHeaderJson(),
+    body: JSON.stringify(dati),
+  });
+
+  if (!response.ok) {
+    throw new Error("Errore durante la creazione del servizio.");
+  }
+
+  return await response.json();
+};
+
+// ─────────────────────────────────────────────────────────
+// FUNZIONE: modificaServizio
+// Modifica un servizio esistente del fornitore
+// API: PUT /api/Servizio/Update/{codServizio}
+// Accetta: codServizio (numero) + dati aggiornati
+// ─────────────────────────────────────────────────────────
+export const modificaServizio = async (codServizio, dati) => {
+  const response = await fetch(`${BASE_URL}/api/Servizio/Update/${codServizio}`, {
+    method: "PUT",
+    headers: getAuthHeaderJson(),
+    body: JSON.stringify({
+      nome: dati.nome,
+      descrizione: dati.descrizione,
+      categoria: dati.categoria,
+      citta: dati.citta,
+      tariffaBase: dati.tariffaBase,
+      durataStimata: dati.durataStimata,
+    }),
+  });
+
+  if (!response.ok) {
+    throw new Error("Errore durante la modifica del servizio.");
+  }
+
+  return true;
+};
+
+// ─────────────────────────────────────────────────────────
+// FUNZIONE: eliminaServizio
+// Elimina un servizio tramite query params
+// API: DELETE /api/Gestione/Elimina
+//   ?codiceFiscaleFornitore=...&codServizio=...
+// ─────────────────────────────────────────────────────────
+export const eliminaServizio = async (codServizio) => {
+  const profilo = await getFornitore();
+  const codiceFiscaleFornitore = profilo?.codiceFiscale;
+
+  const params = new URLSearchParams({ codiceFiscaleFornitore, codServizio });
+  const response = await fetch(`${BASE_URL}/api/Gestione/Elimina?${params}`, {
+    method: "DELETE",
+    headers: getAuthHeader(),
+  });
+
+  if (!response.ok) {
+    throw new Error("Errore durante l'eliminazione del servizio.");
+  }
+
+  return true;
+};
+
+// ─────────────────────────────────────────────────────────
+// FUNZIONE: getPrenotazioniFornitore
+// Recupera tutte le prenotazioni ricevute dal fornitore
+// API: GET /api/Fornitore/GetPrenotazioniFornitore
+// Restituisce array di prenotazioni:
+// { codPrenotazione, nomeServizio, nomeUtente, cognomeUtente,
+//   dataPrenotazione, stato }
+// ─────────────────────────────────────────────────────────
+export const getPrenotazioniFornitore = async () => {
+  const response = await fetch(`${BASE_URL}/api/Fornitore/GetPrenotazioniFornitore`, {
+    method: "GET",
+    headers: getAuthHeader(),
+  });
+
+  if (!response.ok) {
+    throw new Error("Errore nel caricamento delle prenotazioni.");
+  }
+
+  return await response.json();
+};
+
+// ─────────────────────────────────────────────────────────
+// FUNZIONE: aggiornaStatoPrenotazione
+// Aggiorna lo stato di una prenotazione (es. accettata/rifiutata)
+// API: PUT /api/Fornitore/AggiornaStatoPrenotazione/{codPrenotazione}
+// Accetta: codPrenotazione (numero) + { stato: "Accettata" | "Rifiutata" }
+// ─────────────────────────────────────────────────────────
+export const aggiornaStatoPrenotazione = async (codPrenotazione, stato) => {
+  const response = await fetch(
+    `${BASE_URL}/api/Fornitore/AggiornaStatoPrenotazione/${codPrenotazione}`,
+    {
+      method: "PUT",
+      headers: getAuthHeaderJson(),
+      body: JSON.stringify({ stato }),
+    }
+  );
+
+  if (!response.ok) {
+    throw new Error("Errore durante l'aggiornamento della prenotazione.");
+  }
+
+  return true;
+};
+
+// ─────────────────────────────────────────────────────────
 // FUNZIONE: ricercaServizi
 // Cerca servizi per NOME o per CATEGORIA
 // L'utente scrive nella barra di ricerca della Navbar
-// e questa funzione manda il testo al backend
 // API: GET /api/Gestione/RicercaNomeCategoria?testoRicerca=...
 // Restituisce array di servizi con questi campi:
 // { codServizio, nomeServizio, descrizione, categoria,
@@ -199,8 +370,6 @@ export const updateProfilo = async (dati) => {
 //   nomeFornitore, cognomeFornitore, emailFornitore, telefonoFornitore }
 // ─────────────────────────────────────────────────────────
 export const ricercaServizi = async (testoRicerca) => {
-  // encodeURIComponent converte caratteri speciali per l'URL
-  // Es: "badante Roma" diventa "badante%20Roma"
   const response = await fetch(
     `${BASE_URL}/api/Gestione/RicercaNomeCategoria?testoRicerca=${encodeURIComponent(testoRicerca)}`,
     {
@@ -213,7 +382,176 @@ export const ricercaServizi = async (testoRicerca) => {
     throw new Error("Errore nella ricerca dei servizi.");
   }
 
-  // Restituisce array di servizi trovati
   const data = await response.json();
   return data;
+};
+
+// ─────────────────────────────────────────────────────────
+// FUNZIONE: getDettaglioServizio
+// Recupera i dettagli di un singolo servizio tramite il suo codice
+// API: GET /api/Servizio/Dettaglio/{codServizio}
+// Restituisce: { codServizio, nomeServizio, descrizione, categoria,
+//               cittaErogazione, tariffaBase, durataStimata }
+// ─────────────────────────────────────────────────────────
+export const getDettaglioServizio = async (codServizio) => {
+  const response = await fetch(`${BASE_URL}/api/Servizio/Dettaglio/${codServizio}`, {
+    method: "GET",
+    headers: getAuthHeader(),
+  });
+
+  if (!response.ok) {
+    throw new Error("Errore nel caricamento del dettaglio servizio.");
+  }
+
+  return await response.json();
+};
+
+// ─────────────────────────────────────────────────────────
+// FUNZIONE: inserisciServizio
+// Inserisce un nuovo servizio per il fornitore loggato
+// API: POST /api/Servizio/Inserisci
+// Accetta: { nome, descrizione, categoria, citta,
+//            tariffaBase, durataStimata }
+// ─────────────────────────────────────────────────────────
+export const inserisciServizio = async (dati) => {
+  const response = await fetch(`${BASE_URL}/api/Servizio/Inserisci`, {
+    method: "POST",
+    headers: getAuthHeaderJson(),
+    body: JSON.stringify({
+      nome: dati.nome,
+      descrizione: dati.descrizione,
+      categoria: dati.categoria,
+      citta: dati.citta,
+      tariffaBase: dati.tariffaBase,
+      durataStimata: dati.durataStimata,
+    }),
+  });
+
+  if (!response.ok) {
+    throw new Error("Errore durante l'inserimento del servizio.");
+  }
+
+  return true;
+};
+
+// ─────────────────────────────────────────────────────────
+// FUNZIONE: aggiornaServizio  (alias per modificaServizio con endpoint corretto)
+// Aggiorna i dati di un servizio esistente
+// API: PUT /api/Servizio/Update/{codServizio}
+// Accetta: codServizio (numero) + { nome, descrizione, categoria,
+//           citta, tariffaBase, durataStimata }
+// ─────────────────────────────────────────────────────────
+export const aggiornaServizio = async (codServizio, dati) => {
+  const response = await fetch(`${BASE_URL}/api/Servizio/Update/${codServizio}`, {
+    method: "PUT",
+    headers: getAuthHeaderJson(),
+    body: JSON.stringify({
+      nome: dati.nome,
+      descrizione: dati.descrizione,
+      categoria: dati.categoria,
+      citta: dati.citta,
+      tariffaBase: dati.tariffaBase,
+      durataStimata: dati.durataStimata,
+    }),
+  });
+
+  if (!response.ok) {
+    throw new Error("Errore durante la modifica del servizio.");
+  }
+
+  return true;
+};
+
+// ─────────────────────────────────────────────────────────
+// FUNZIONE: eliminaServizioGestione
+// Elimina un servizio tramite il codice fiscale del fornitore e il codice servizio
+// API: DELETE /api/Gestione/Elimina
+//   ?codiceFiscaleFornitore=...&codServizio=...
+// ─────────────────────────────────────────────────────────
+export const eliminaServizioGestione = async (codiceFiscaleFornitore, codServizio) => {
+  const params = new URLSearchParams({ codiceFiscaleFornitore, codServizio });
+  const response = await fetch(`${BASE_URL}/api/Gestione/Elimina?${params}`, {
+    method: "DELETE",
+    headers: getAuthHeader(),
+  });
+
+  if (!response.ok) {
+    throw new Error("Errore durante l'eliminazione del servizio.");
+  }
+
+  return true;
+};
+
+// ─────────────────────────────────────────────────────────
+// FUNZIONE: getTuttiServizi
+// Recupera TUTTI i servizi presenti nel DB con i dati del fornitore
+// Usata nella pagina TuttiServizi per mostrare il catalogo completo
+// API: GET /api/Gestione/TuttiServiziConFornitori
+// Restituisce array di ServizioFornitoreDto
+// ─────────────────────────────────────────────────────────
+export const getTuttiServizi = async () => {
+  const response = await fetch(`${BASE_URL}/api/Gestione/TuttiServiziConFornitori`, {
+    method: "GET",
+    headers: getAuthHeader(),
+  });
+
+  if (!response.ok) {
+    throw new Error("Errore nel caricamento dei servizi.");
+  }
+
+  return await response.json();
+};
+
+// ─────────────────────────────────────────────────────────
+// FUNZIONE: filtraServizi
+// Filtra i servizi per categoria, città e/o tariffa massima
+// Tutti i parametri sono opzionali — manda solo quelli che servono
+// API: GET /api/Gestione/Ricerca?categoria=...&citta=...&tariffaMax=...
+// Restituisce array di ServizioFornitoreDto
+// ─────────────────────────────────────────────────────────
+export const filtraServizi = async ({ categoria, citta, tariffaMax } = {}) => {
+  const params = new URLSearchParams();
+  if (categoria)  params.append("categoria", categoria);
+  if (citta)      params.append("citta", citta);
+  if (tariffaMax) params.append("tariffaMax", tariffaMax);
+
+  const response = await fetch(
+    `${BASE_URL}/api/Gestione/Ricerca?${params.toString()}`,
+    {
+      method: "GET",
+      headers: getAuthHeader(),
+    }
+  );
+
+  if (!response.ok) {
+    throw new Error("Errore nel filtraggio dei servizi.");
+  }
+
+  return await response.json();
+};
+
+// ─────────────────────────────────────────────────────────
+// FUNZIONE: getServiziOrdinati
+// Recupera i servizi ordinati per tariffa, categoria o durata
+// @ordinaPer: "tariffa" | "categoria" | "durata"
+// @direzione: "ASC" | "DESC"
+// API: GET /api/Gestione/ServiziOrdinatiUtente?ordinaPer=...&direzione=...
+// Restituisce array di ServizioFornitoreDto
+// ─────────────────────────────────────────────────────────
+export const getServiziOrdinati = async (ordinaPer = "tariffa", direzione = "ASC") => {
+  const params = new URLSearchParams({ ordinaPer, direzione });
+
+  const response = await fetch(
+    `${BASE_URL}/api/Gestione/ServiziOrdinatiUtente?${params.toString()}`,
+    {
+      method: "GET",
+      headers: getAuthHeader(),
+    }
+  );
+
+  if (!response.ok) {
+    throw new Error("Errore nell'ordinamento dei servizi.");
+  }
+
+  return await response.json();
 };

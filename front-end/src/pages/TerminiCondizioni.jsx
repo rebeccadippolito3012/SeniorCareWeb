@@ -2,14 +2,14 @@
 // TerminiCondizioni.jsx — Pagina Termini & Condizioni
 // ============================================================
 
-import Navbar from "../components/Navbar";
+import NavbarAdattiva from "../components/NavbarAdattiva";
 import Footer from "../components/Footer";
 
 function TerminiCondizioni() {
   return (
     <div className="min-h-screen bg-[#f0f4e8] flex flex-col">
 
-      <Navbar />
+      <NavbarAdattiva />
 
       <main className="flex-1 flex justify-center px-8 py-16">
         <div

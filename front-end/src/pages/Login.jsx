@@ -87,12 +87,14 @@ function Login() {
       // Chiamiamo l'API IsUtenteFornitore che restituisce true/false
       const fornitore = await isFornitore();
 
-      // ── STEP 3: reindirizziamo alla homepage giusta ──
+      // ── STEP 3: salviamo il tipo utente e reindirizziamo alla homepage giusta ──
+      // tipoUtente viene letto da NavbarAdattiva per mostrare la navbar corretta
+      // anche nelle pagine condivise (ChiSiamo, Contatti)
       if (fornitore) {
-        // È un fornitore → mandiamo alla home del fornitore
+        sessionStorage.setItem("tipoUtente", "fornitore");
         navigate("/home-fornitore");
       } else {
-        // È un anziano → mandiamo alla home dell'anziano
+        sessionStorage.setItem("tipoUtente", "anziano");
         navigate("/home-anziano");
       }
 

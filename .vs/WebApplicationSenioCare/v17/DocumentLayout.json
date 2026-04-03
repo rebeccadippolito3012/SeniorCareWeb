@@ -3,8 +3,48 @@
   "WorkspaceRootPath": "C:\\Users\\Rebecca\\Desktop\\SeniorCare\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{9F8758FF-6389-455F-81DD-1246869063A6}|WebApplicationSenioCare.csproj|c:\\users\\rebecca\\desktop\\seniorcare\\controllers\\authcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{9F8758FF-6389-455F-81DD-1246869063A6}|WebApplicationSenioCare.csproj|solutionrelative:controllers\\authcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{9F8758FF-6389-455F-81DD-1246869063A6}|WebApplicationSenioCare.csproj|c:\\users\\rebecca\\desktop\\seniorcare\\controllers\\fornitorecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9F8758FF-6389-455F-81DD-1246869063A6}|WebApplicationSenioCare.csproj|solutionrelative:controllers\\fornitorecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9F8758FF-6389-455F-81DD-1246869063A6}|WebApplicationSenioCare.csproj|c:\\users\\rebecca\\desktop\\seniorcare\\controllers\\gestionecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9F8758FF-6389-455F-81DD-1246869063A6}|WebApplicationSenioCare.csproj|solutionrelative:controllers\\gestionecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9F8758FF-6389-455F-81DD-1246869063A6}|WebApplicationSenioCare.csproj|c:\\users\\rebecca\\desktop\\seniorcare\\models\\gestione.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9F8758FF-6389-455F-81DD-1246869063A6}|WebApplicationSenioCare.csproj|solutionrelative:models\\gestione.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9F8758FF-6389-455F-81DD-1246869063A6}|WebApplicationSenioCare.csproj|c:\\users\\rebecca\\desktop\\seniorcare\\models\\fornitore.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9F8758FF-6389-455F-81DD-1246869063A6}|WebApplicationSenioCare.csproj|solutionrelative:models\\fornitore.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9F8758FF-6389-455F-81DD-1246869063A6}|WebApplicationSenioCare.csproj|c:\\users\\rebecca\\desktop\\seniorcare\\models\\servizio.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9F8758FF-6389-455F-81DD-1246869063A6}|WebApplicationSenioCare.csproj|solutionrelative:models\\servizio.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9F8758FF-6389-455F-81DD-1246869063A6}|WebApplicationSenioCare.csproj|c:\\users\\rebecca\\desktop\\seniorcare\\controllers\\serviziocontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9F8758FF-6389-455F-81DD-1246869063A6}|WebApplicationSenioCare.csproj|solutionrelative:controllers\\serviziocontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9F8758FF-6389-455F-81DD-1246869063A6}|WebApplicationSenioCare.csproj|c:\\users\\rebecca\\desktop\\seniorcare\\modelsdto\\prenotazioniutentedto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9F8758FF-6389-455F-81DD-1246869063A6}|WebApplicationSenioCare.csproj|solutionrelative:modelsdto\\prenotazioniutentedto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9F8758FF-6389-455F-81DD-1246869063A6}|WebApplicationSenioCare.csproj|c:\\users\\rebecca\\desktop\\seniorcare\\modelsdto\\serviziofornitoredto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9F8758FF-6389-455F-81DD-1246869063A6}|WebApplicationSenioCare.csproj|solutionrelative:modelsdto\\serviziofornitoredto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9F8758FF-6389-455F-81DD-1246869063A6}|WebApplicationSenioCare.csproj|c:\\users\\rebecca\\desktop\\seniorcare\\modelsdto\\serviziodto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9F8758FF-6389-455F-81DD-1246869063A6}|WebApplicationSenioCare.csproj|solutionrelative:modelsdto\\serviziodto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9F8758FF-6389-455F-81DD-1246869063A6}|WebApplicationSenioCare.csproj|c:\\users\\rebecca\\desktop\\seniorcare\\modelsdto\\fornitoredto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9F8758FF-6389-455F-81DD-1246869063A6}|WebApplicationSenioCare.csproj|solutionrelative:modelsdto\\fornitoredto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9F8758FF-6389-455F-81DD-1246869063A6}|WebApplicationSenioCare.csproj|c:\\users\\rebecca\\desktop\\seniorcare\\modelsdto\\creaprenotazionedto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9F8758FF-6389-455F-81DD-1246869063A6}|WebApplicationSenioCare.csproj|solutionrelative:modelsdto\\creaprenotazionedto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{9F8758FF-6389-455F-81DD-1246869063A6}|WebApplicationSenioCare.csproj|c:\\users\\rebecca\\desktop\\seniorcare\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -13,6 +53,22 @@
     {
       "AbsoluteMoniker": "D:0:0:{9F8758FF-6389-455F-81DD-1246869063A6}|WebApplicationSenioCare.csproj|c:\\users\\rebecca\\desktop\\seniorcare\\models\\utente.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{9F8758FF-6389-455F-81DD-1246869063A6}|WebApplicationSenioCare.csproj|solutionrelative:models\\utente.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9F8758FF-6389-455F-81DD-1246869063A6}|WebApplicationSenioCare.csproj|c:\\users\\rebecca\\desktop\\seniorcare\\weatherforecast.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9F8758FF-6389-455F-81DD-1246869063A6}|WebApplicationSenioCare.csproj|solutionrelative:weatherforecast.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9F8758FF-6389-455F-81DD-1246869063A6}|WebApplicationSenioCare.csproj|c:\\users\\rebecca\\desktop\\seniorcare\\controllers\\utentecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9F8758FF-6389-455F-81DD-1246869063A6}|WebApplicationSenioCare.csproj|solutionrelative:controllers\\utentecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9F8758FF-6389-455F-81DD-1246869063A6}|WebApplicationSenioCare.csproj|c:\\users\\rebecca\\desktop\\seniorcare\\modelsdto\\utentedto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9F8758FF-6389-455F-81DD-1246869063A6}|WebApplicationSenioCare.csproj|solutionrelative:modelsdto\\utentedto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9F8758FF-6389-455F-81DD-1246869063A6}|WebApplicationSenioCare.csproj|c:\\users\\rebecca\\desktop\\seniorcare\\models\\enumstatoprenotazione.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9F8758FF-6389-455F-81DD-1246869063A6}|WebApplicationSenioCare.csproj|solutionrelative:models\\enumstatoprenotazione.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -22,11 +78,141 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 1,
+          "SelectedChildIndex": 0,
           "Children": [
             {
               "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "FornitoreController.cs",
+              "DocumentMoniker": "C:\\Users\\Rebecca\\Desktop\\SeniorCare\\Controllers\\FornitoreController.cs",
+              "RelativeDocumentMoniker": "Controllers\\FornitoreController.cs",
+              "ToolTip": "C:\\Users\\Rebecca\\Desktop\\SeniorCare\\Controllers\\FornitoreController.cs",
+              "RelativeToolTip": "Controllers\\FornitoreController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-02T23:47:13.492Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "ServizioFornitoreDto.cs",
+              "DocumentMoniker": "C:\\Users\\Rebecca\\Desktop\\SeniorCare\\ModelsDto\\ServizioFornitoreDto.cs",
+              "RelativeDocumentMoniker": "ModelsDto\\ServizioFornitoreDto.cs",
+              "ToolTip": "C:\\Users\\Rebecca\\Desktop\\SeniorCare\\ModelsDto\\ServizioFornitoreDto.cs",
+              "RelativeToolTip": "ModelsDto\\ServizioFornitoreDto.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-02T21:05:05.609Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
               "DocumentIndex": 2,
+              "Title": "Gestione.cs",
+              "DocumentMoniker": "C:\\Users\\Rebecca\\Desktop\\SeniorCare\\Models\\Gestione.cs",
+              "RelativeDocumentMoniker": "Models\\Gestione.cs",
+              "ToolTip": "C:\\Users\\Rebecca\\Desktop\\SeniorCare\\Models\\Gestione.cs",
+              "RelativeToolTip": "Models\\Gestione.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-02T20:59:07.783Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "GestioneController.cs",
+              "DocumentMoniker": "C:\\Users\\Rebecca\\Desktop\\SeniorCare\\Controllers\\GestioneController.cs",
+              "RelativeDocumentMoniker": "Controllers\\GestioneController.cs",
+              "ToolTip": "C:\\Users\\Rebecca\\Desktop\\SeniorCare\\Controllers\\GestioneController.cs",
+              "RelativeToolTip": "Controllers\\GestioneController.cs",
+              "ViewState": "AgIAAEoAAAAAAAAAAAAgwFQAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-02T20:55:31.46Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "ServizioController.cs",
+              "DocumentMoniker": "C:\\Users\\Rebecca\\Desktop\\SeniorCare\\Controllers\\ServizioController.cs",
+              "RelativeDocumentMoniker": "Controllers\\ServizioController.cs",
+              "ToolTip": "C:\\Users\\Rebecca\\Desktop\\SeniorCare\\Controllers\\ServizioController.cs",
+              "RelativeToolTip": "Controllers\\ServizioController.cs",
+              "ViewState": "AgIAALEAAAAAAAAAAAAowM4AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-02T20:53:04.79Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "Servizio.cs",
+              "DocumentMoniker": "C:\\Users\\Rebecca\\Desktop\\SeniorCare\\Models\\Servizio.cs",
+              "RelativeDocumentMoniker": "Models\\Servizio.cs",
+              "ToolTip": "C:\\Users\\Rebecca\\Desktop\\SeniorCare\\Models\\Servizio.cs",
+              "RelativeToolTip": "Models\\Servizio.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-02T20:52:55.283Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "PrenotazioniUtenteDto.cs",
+              "DocumentMoniker": "C:\\Users\\Rebecca\\Desktop\\SeniorCare\\ModelsDto\\PrenotazioniUtenteDto.cs",
+              "RelativeDocumentMoniker": "ModelsDto\\PrenotazioniUtenteDto.cs",
+              "ToolTip": "C:\\Users\\Rebecca\\Desktop\\SeniorCare\\ModelsDto\\PrenotazioniUtenteDto.cs",
+              "RelativeToolTip": "ModelsDto\\PrenotazioniUtenteDto.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-02T17:49:06.293Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Fornitore.cs",
+              "DocumentMoniker": "C:\\Users\\Rebecca\\Desktop\\SeniorCare\\Models\\Fornitore.cs",
+              "RelativeDocumentMoniker": "Models\\Fornitore.cs",
+              "ToolTip": "C:\\Users\\Rebecca\\Desktop\\SeniorCare\\Models\\Fornitore.cs",
+              "RelativeToolTip": "Models\\Fornitore.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-02T17:27:54.067Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "ServizioDto.cs",
+              "DocumentMoniker": "C:\\Users\\Rebecca\\Desktop\\SeniorCare\\ModelsDto\\ServizioDto.cs",
+              "RelativeDocumentMoniker": "ModelsDto\\ServizioDto.cs",
+              "ToolTip": "C:\\Users\\Rebecca\\Desktop\\SeniorCare\\ModelsDto\\ServizioDto.cs",
+              "RelativeToolTip": "ModelsDto\\ServizioDto.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-02T21:05:04.443Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\Rebecca\\Desktop\\SeniorCare\\Program.cs",
+              "RelativeDocumentMoniker": "Program.cs",
+              "ToolTip": "C:\\Users\\Rebecca\\Desktop\\SeniorCare\\Program.cs",
+              "RelativeToolTip": "Program.cs",
+              "ViewState": "AgIAAMsAAAAAAAAAAADwv+8AAAAOAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-02T15:46:21.521Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
               "Title": "Utente.cs",
               "DocumentMoniker": "C:\\Users\\Rebecca\\Desktop\\SeniorCare\\Models\\Utente.cs",
               "RelativeDocumentMoniker": "Models\\Utente.cs",
@@ -39,29 +225,77 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "AuthController.cs",
-              "DocumentMoniker": "C:\\Users\\Rebecca\\Desktop\\SeniorCare\\Controllers\\AuthController.cs",
-              "RelativeDocumentMoniker": "Controllers\\AuthController.cs",
-              "ToolTip": "C:\\Users\\Rebecca\\Desktop\\SeniorCare\\Controllers\\AuthController.cs",
-              "RelativeToolTip": "Controllers\\AuthController.cs",
-              "ViewState": "AgIAADMAAAAAAAAAAAAYwEcAAAA2AAAAAAAAAA==",
+              "DocumentIndex": 10,
+              "Title": "CreaPrenotazioneDto.cs",
+              "DocumentMoniker": "C:\\Users\\Rebecca\\Desktop\\SeniorCare\\ModelsDto\\CreaPrenotazioneDto.cs",
+              "RelativeDocumentMoniker": "ModelsDto\\CreaPrenotazioneDto.cs",
+              "ToolTip": "C:\\Users\\Rebecca\\Desktop\\SeniorCare\\ModelsDto\\CreaPrenotazioneDto.cs",
+              "RelativeToolTip": "ModelsDto\\CreaPrenotazioneDto.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-04-02T15:48:59.35Z",
+              "WhenOpened": "2026-04-02T17:28:23.132Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "Program.cs",
-              "DocumentMoniker": "C:\\Users\\Rebecca\\Desktop\\SeniorCare\\Program.cs",
-              "RelativeDocumentMoniker": "Program.cs",
-              "ToolTip": "C:\\Users\\Rebecca\\Desktop\\SeniorCare\\Program.cs",
-              "RelativeToolTip": "Program.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABIAAAA3AAAAAAAAAA==",
+              "DocumentIndex": 13,
+              "Title": "WeatherForecast.cs",
+              "DocumentMoniker": "C:\\Users\\Rebecca\\Desktop\\SeniorCare\\WeatherForecast.cs",
+              "RelativeDocumentMoniker": "WeatherForecast.cs",
+              "ToolTip": "C:\\Users\\Rebecca\\Desktop\\SeniorCare\\WeatherForecast.cs",
+              "RelativeToolTip": "WeatherForecast.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-04-02T15:46:21.521Z",
+              "WhenOpened": "2026-04-02T17:47:21.375Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "FornitoreDto.cs",
+              "DocumentMoniker": "C:\\Users\\Rebecca\\Desktop\\SeniorCare\\ModelsDto\\FornitoreDto.cs",
+              "RelativeDocumentMoniker": "ModelsDto\\FornitoreDto.cs",
+              "ToolTip": "C:\\Users\\Rebecca\\Desktop\\SeniorCare\\ModelsDto\\FornitoreDto.cs",
+              "RelativeToolTip": "ModelsDto\\FornitoreDto.cs",
+              "ViewState": "AgIAAAgAAAAAAAAAAAA3wAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-02T17:28:25.808Z",
               "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "UtenteDto.cs",
+              "DocumentMoniker": "C:\\Users\\Rebecca\\Desktop\\SeniorCare\\ModelsDto\\UtenteDto.cs",
+              "RelativeDocumentMoniker": "ModelsDto\\UtenteDto.cs",
+              "ToolTip": "C:\\Users\\Rebecca\\Desktop\\SeniorCare\\ModelsDto\\UtenteDto.cs",
+              "RelativeToolTip": "ModelsDto\\UtenteDto.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-02T17:29:56.918Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "UtenteController.cs",
+              "DocumentMoniker": "C:\\Users\\Rebecca\\Desktop\\SeniorCare\\Controllers\\UtenteController.cs",
+              "RelativeDocumentMoniker": "Controllers\\UtenteController.cs",
+              "ToolTip": "C:\\Users\\Rebecca\\Desktop\\SeniorCare\\Controllers\\UtenteController.cs",
+              "RelativeToolTip": "Controllers\\UtenteController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-02T17:28:47.17Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "EnumStatoPrenotazione.cs",
+              "DocumentMoniker": "C:\\Users\\Rebecca\\Desktop\\SeniorCare\\Models\\EnumStatoPrenotazione.cs",
+              "RelativeDocumentMoniker": "Models\\EnumStatoPrenotazione.cs",
+              "ToolTip": "C:\\Users\\Rebecca\\Desktop\\SeniorCare\\Models\\EnumStatoPrenotazione.cs",
+              "RelativeToolTip": "Models\\EnumStatoPrenotazione.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-02T17:28:11.185Z"
             }
           ]
         }

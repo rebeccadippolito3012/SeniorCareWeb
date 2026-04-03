@@ -4,6 +4,7 @@ using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
 using System.Data;
+using System.Security.Claims;
 using System.Threading.Tasks;
 using WebApplicationSenioCare.Models;
 using WebApplicationSenioCare.ModelsDto;
@@ -170,6 +171,20 @@ namespace WebApplicationSenioCare.Controllers
             );
 
             var nuovoCodServizio = (int)pCodOut.Value;
+
+            // Recupera il codiceFiscale del fornitore dal JWT
+            var codiceFiscale = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+            if (string.IsNullOrWhiteSpace(codiceFiscale))
+                return Unauthorized("Fornitore non identificato.");
+
+            // Inserisce il collegamento in Gestione
+            var pCF = new SqlParameter("@CodiceFiscale", codiceFiscale.Trim());
+            var pCodG = new SqlParameter("@CodServizio", nuovoCodServizio);
+
+            await _context.Database.ExecuteSqlRawAsync(
+                "INSERT INTO Gestione (codiceFiscaleFornitore, codServizio) VALUES (@CodiceFiscale, @CodServizio)",
+                pCF, pCodG
+            );
 
             // (opzionale) ritorna anche il dettaglio usando la tua SP già esistente
             var pCod = new SqlParameter("@CodServizio", nuovoCodServizio);
