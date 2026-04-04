@@ -1567,6 +1567,10 @@
           "telefonoFornitore": {
             "type": "string",
             "nullable": true
+          },
+          "codiceFiscaleFornitore": {
+            "type": "string",
+            "nullable": true
           }
         },
         "additionalProperties": false

@@ -9,7 +9,7 @@
         public string? descrizione { get; set; }
 
         public string categoria { get; set; } = null!;
-
+        
         public string cittaErogazione { get; set; } = null!;
 
         public decimal tariffaBase { get; set; }
@@ -23,5 +23,7 @@
         public string EmailFornitore { get; set; } = null!;
 
         public string TelefonoFornitore { get; set; } = null!;
+
+        public string CodiceFiscaleFornitore { get; set; } = null!;
     }
 }

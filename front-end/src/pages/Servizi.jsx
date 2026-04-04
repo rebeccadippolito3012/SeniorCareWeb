@@ -1,12 +1,14 @@
 // ============================================================
 // Servizi.jsx — Pagina risultati ricerca servizi
+// Bottone "Vedi dettagli" → pannello laterale
+// Pannello laterale ha bottone "Prenota" → modal form prenotazione
 // ============================================================
 
 import { useState, useEffect } from "react";
-import { useNavigate, useSearchParams } from "react-router-dom";
+import { useSearchParams } from "react-router-dom";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
-import { ricercaServizi } from "../api/authApi";
+import { ricercaServizi, creaPrenotazione } from "../api/authApi";
 
 const categoriaColore = (cat) => {
   const mappa = {
@@ -20,8 +22,134 @@ const categoriaColore = (cat) => {
   return mappa[cat?.toLowerCase()] || { bg: "#f1f5f9", text: "#475569" };
 };
 
+// ── Modal Form Prenotazione ──────────────────────────────────
+function ModalPrenotazione({ servizio, onChiudi, onSuccess }) {
+  const [form, setForm] = useState({
+    dataErogazione: "",
+    indirizzoErogazione: "",
+    emailFamiliare: "",
+  });
+  const [invio, setInvio] = useState(false);
+  const [errore, setErrore] = useState("");
+
+  const handleSubmit = async () => {
+    if (!form.dataErogazione || !form.indirizzoErogazione.trim()) {
+      setErrore("Data e indirizzo sono obbligatori.");
+      return;
+    }
+    setInvio(true);
+    setErrore("");
+    try {
+      await creaPrenotazione({
+        dataErogazione: new Date(form.dataErogazione).toISOString(),
+        indirizzoErogazione: form.indirizzoErogazione,
+        emailFamiliare: form.emailFamiliare || null,
+        codServizio: servizio.codServizio,
+        codiceFiscaleFornitore: servizio.codiceFiscaleFornitore,
+      });
+      onSuccess();
+    } catch {
+      setErrore("Errore durante la prenotazione. Riprova.");
+    } finally {
+      setInvio(false);
+    }
+  };
+
+  return (
+    <div style={{
+      position: "fixed", inset: 0, backgroundColor: "rgba(0,0,0,0.45)",
+      display: "flex", alignItems: "center", justifyContent: "center",
+      zIndex: 1000, padding: "1rem",
+    }}>
+      <div style={{
+        backgroundColor: "white", borderRadius: "18px",
+        padding: "2rem", width: "100%", maxWidth: "480px",
+        boxShadow: "0 20px 60px rgba(0,0,0,0.2)",
+        display: "flex", flexDirection: "column", gap: "1.25rem",
+      }}>
+        {/* Header modal */}
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+          <div>
+            <h2 style={{ margin: 0, fontSize: "1.2rem", fontWeight: "800", color: "#111827" }}>
+              📅 Prenota servizio
+            </h2>
+            <p style={{ margin: "0.2rem 0 0 0", fontSize: "0.82rem", color: "#6b7280" }}>
+              {servizio.nomeServizio}
+            </p>
+          </div>
+          <button onClick={onChiudi}
+            style={{ background: "#f3f4f6", border: "none", borderRadius: "8px", width: "32px", height: "32px", cursor: "pointer", fontSize: "1rem", color: "#6b7280" }}>
+            ×
+          </button>
+        </div>
+
+        <div style={{ height: "1px", backgroundColor: "#f3f4f6" }} />
+
+        {/* Campo data */}
+        <div style={{ display: "flex", flexDirection: "column", gap: "0.4rem" }}>
+          <label style={{ fontSize: "0.8rem", fontWeight: "700", color: "#374151", textTransform: "uppercase", letterSpacing: "0.04em" }}>
+            Data e ora erogazione *
+          </label>
+          <input
+            type="datetime-local"
+            value={form.dataErogazione}
+            onChange={(e) => setForm({ ...form, dataErogazione: e.target.value })}
+            style={{ padding: "0.6rem 0.85rem", border: "1.5px solid #d1d5db", borderRadius: "8px", fontSize: "0.875rem", outline: "none", color: "#374151" }}
+          />
+        </div>
+
+        {/* Campo indirizzo */}
+        <div style={{ display: "flex", flexDirection: "column", gap: "0.4rem" }}>
+          <label style={{ fontSize: "0.8rem", fontWeight: "700", color: "#374151", textTransform: "uppercase", letterSpacing: "0.04em" }}>
+            Indirizzo erogazione *
+          </label>
+          <input
+            type="text"
+            placeholder="Es. Via Roma 1, Milano"
+            value={form.indirizzoErogazione}
+            onChange={(e) => setForm({ ...form, indirizzoErogazione: e.target.value })}
+            style={{ padding: "0.6rem 0.85rem", border: "1.5px solid #d1d5db", borderRadius: "8px", fontSize: "0.875rem", outline: "none", color: "#374151" }}
+          />
+        </div>
+
+        {/* Campo email familiare */}
+        <div style={{ display: "flex", flexDirection: "column", gap: "0.4rem" }}>
+          <label style={{ fontSize: "0.8rem", fontWeight: "700", color: "#374151", textTransform: "uppercase", letterSpacing: "0.04em" }}>
+            Email familiare <span style={{ fontWeight: "400", color: "#9ca3af" }}>(opzionale)</span>
+          </label>
+          <input
+            type="email"
+            placeholder="email@esempio.com"
+            value={form.emailFamiliare}
+            onChange={(e) => setForm({ ...form, emailFamiliare: e.target.value })}
+            style={{ padding: "0.6rem 0.85rem", border: "1.5px solid #d1d5db", borderRadius: "8px", fontSize: "0.875rem", outline: "none", color: "#374151" }}
+          />
+        </div>
+
+        {errore && (
+          <p style={{ margin: 0, padding: "0.75rem", backgroundColor: "#fee2e2", color: "#991b1b", borderRadius: "8px", fontSize: "0.85rem" }}>
+            ✕ {errore}
+          </p>
+        )}
+
+        {/* Bottoni */}
+        <div style={{ display: "flex", gap: "0.75rem" }}>
+          <button onClick={onChiudi}
+            style={{ flex: 1, padding: "0.75rem", border: "1.5px solid #d1d5db", borderRadius: "10px", backgroundColor: "white", color: "#374151", fontWeight: "600", fontSize: "0.875rem", cursor: "pointer" }}>
+            Annulla
+          </button>
+          <button onClick={handleSubmit} disabled={invio}
+            style={{ flex: 2, padding: "0.75rem", border: "none", borderRadius: "10px", backgroundColor: invio ? "#86b886" : "#2d6a2d", color: "white", fontWeight: "700", fontSize: "0.9rem", cursor: invio ? "not-allowed" : "pointer" }}>
+            {invio ? "Invio in corso..." : "✅ Conferma prenotazione"}
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ── Componente principale ────────────────────────────────────
 function Servizi() {
-  const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
   const cercaParam = searchParams.get("cerca") || "";
 
@@ -30,45 +158,55 @@ function Servizi() {
   const [errore, setErrore]                           = useState(null);
   const [testoInput, setTestoInput]                   = useState(cercaParam);
   const [servizioSelezionato, setServizioSelezionato] = useState(null);
+  const [showModal, setShowModal]                     = useState(false);
+  const [modalKey, setModalKey]                       = useState(0);
+  const [successoMsg, setSuccessoMsg]                 = useState("");
 
   useEffect(() => {
     setTestoInput(cercaParam);
     setServizioSelezionato(null);
-    if (cercaParam.trim()) {
-      lanciaRicerca(cercaParam);
-    } else {
-      setRisultati([]);
-    }
+    setSuccessoMsg("");
+    if (cercaParam.trim()) lanciaRicerca(cercaParam);
+    else setRisultati([]);
   }, [cercaParam]);
 
   const lanciaRicerca = async (testo) => {
-    setCaricamento(true);
-    setErrore(null);
-    try {
-      const data = await ricercaServizi(testo);
-      setRisultati(data);
-    } catch {
-      setErrore("Errore durante la ricerca. Riprova.");
-      setRisultati([]);
-    } finally {
-      setCaricamento(false);
-    }
+    setCaricamento(true); setErrore(null);
+    try { setRisultati(await ricercaServizi(testo)); }
+    catch { setErrore("Errore durante la ricerca. Riprova."); setRisultati([]); }
+    finally { setCaricamento(false); }
   };
 
   const handleRicercaInterna = (e) => {
     if (e.key === "Enter" && testoInput.trim()) {
       setServizioSelezionato(null);
+      setSuccessoMsg("");
       setSearchParams({ cerca: testoInput.trim() });
     }
+  };
+
+  const handleSuccessoPrenotazione = () => {
+    setShowModal(false);
+    setSuccessoMsg("✅ Prenotazione avvenuta con successo! Attendi la conferma del fornitore.");
   };
 
   return (
     <div style={{ minHeight: "100vh", backgroundColor: "#f8faf5", display: "flex", flexDirection: "column" }}>
       <Navbar />
 
+      {/* Modal prenotazione */}
+      {showModal && servizioSelezionato && (
+        <ModalPrenotazione
+          key={modalKey}
+          servizio={servizioSelezionato}
+          onChiudi={() => setShowModal(false)}
+          onSuccess={handleSuccessoPrenotazione}
+        />
+      )}
+
       <main style={{ flex: 1, padding: "2.5rem 1.5rem", maxWidth: "1200px", margin: "0 auto", width: "100%", boxSizing: "border-box" }}>
 
-        {/* ── HEADER ── */}
+        {/* Header */}
         <div style={{ marginBottom: "2rem" }}>
           <h1 style={{ fontSize: "1.75rem", fontWeight: "800", color: "#1a2e1a", margin: "0 0 0.25rem 0" }}>
             Risultati ricerca
@@ -81,36 +219,30 @@ function Servizi() {
           )}
         </div>
 
-        {/* ── BARRA RICERCA INTERNA ── */}
+        {/* Barra ricerca interna */}
         <div style={{ marginBottom: "2rem", maxWidth: "480px" }}>
-          <div style={{
-            display: "flex", alignItems: "center",
-            border: "2px solid #d1d5db", borderRadius: "999px",
-            padding: "0.5rem 1rem", backgroundColor: "white",
-            boxShadow: "0 1px 4px rgba(0,0,0,0.06)",
-          }}>
-            <span style={{ marginRight: "0.5rem", fontSize: "1rem" }}>🔍</span>
-            <input
-              type="text"
-              value={testoInput}
+          <div style={{ display: "flex", alignItems: "center", border: "2px solid #d1d5db", borderRadius: "999px", padding: "0.5rem 1rem", backgroundColor: "white", boxShadow: "0 1px 4px rgba(0,0,0,0.06)" }}>
+            <span style={{ marginRight: "0.5rem" }}>🔍</span>
+            <input type="text" value={testoInput}
               onChange={(e) => setTestoInput(e.target.value)}
               onKeyDown={handleRicercaInterna}
               placeholder="Cerca per nome o categoria..."
-              style={{ flex: 1, border: "none", outline: "none", fontSize: "0.9rem", color: "#374151", backgroundColor: "transparent" }}
-            />
+              style={{ flex: 1, border: "none", outline: "none", fontSize: "0.9rem", color: "#374151", backgroundColor: "transparent" }} />
             {testoInput && (
-              <button
-                onClick={() => { setTestoInput(""); setSearchParams({}); setRisultati([]); setServizioSelezionato(null); }}
-                style={{ background: "none", border: "none", cursor: "pointer", color: "#9ca3af", fontSize: "1.1rem", padding: "0 0.25rem" }}
-              >×</button>
+              <button onClick={() => { setTestoInput(""); setSearchParams({}); setRisultati([]); setServizioSelezionato(null); }}
+                style={{ background: "none", border: "none", cursor: "pointer", color: "#9ca3af", fontSize: "1.1rem" }}>×</button>
             )}
           </div>
-          <p style={{ fontSize: "0.75rem", color: "#9ca3af", marginTop: "0.4rem", paddingLeft: "1rem" }}>
-            Premi Invio per cercare
-          </p>
+          <p style={{ fontSize: "0.75rem", color: "#9ca3af", marginTop: "0.4rem", paddingLeft: "1rem" }}>Premi Invio per cercare</p>
         </div>
 
-        {/* ── STATI ── */}
+        {/* Messaggio successo prenotazione */}
+        {successoMsg && (
+          <div style={{ padding: "1rem 1.25rem", borderRadius: "10px", backgroundColor: "#dcfce7", color: "#166534", border: "1px solid #bbf7d0", fontSize: "0.875rem", marginBottom: "1.5rem" }}>
+            {successoMsg}
+          </div>
+        )}
+
         {caricamento && (
           <div style={{ textAlign: "center", padding: "4rem", color: "#9ca3af" }}>
             <div style={{ fontSize: "2.5rem", marginBottom: "0.75rem" }}>⏳</div>
@@ -128,7 +260,7 @@ function Servizi() {
           <div style={{ textAlign: "center", padding: "4rem 2rem", color: "#6b7280" }}>
             <div style={{ fontSize: "3rem", marginBottom: "1rem" }}>🔎</div>
             <p style={{ fontSize: "1.1rem", fontWeight: "600", color: "#374151", marginBottom: "0.5rem" }}>Nessun risultato trovato</p>
-            <p style={{ fontSize: "0.875rem" }}>Prova con un termine diverso, come "badante" o "fisioterapista"</p>
+            <p style={{ fontSize: "0.875rem" }}>Prova con un termine diverso</p>
           </div>
         )}
 
@@ -140,7 +272,7 @@ function Servizi() {
           </div>
         )}
 
-        {/* ── GRIGLIA + PANNELLO DETTAGLIO ── */}
+        {/* Griglia + Pannello dettaglio */}
         {!caricamento && risultati.length > 0 && (
           <div style={{ display: "flex", gap: "1.5rem", alignItems: "flex-start" }}>
 
@@ -155,48 +287,46 @@ function Servizi() {
                 const colori = categoriaColore(s.categoria);
                 const selezionato = servizioSelezionato?.codServizio === s.codServizio;
                 return (
-                  <div
-                    key={s.codServizio}
-                    onClick={() => setServizioSelezionato(selezionato ? null : s)}
+                  <div key={s.codServizio}
                     style={{
                       backgroundColor: "white", borderRadius: "14px", padding: "1.25rem",
                       border: selezionato ? "2px solid #2d6a2d" : "2px solid #e5e7eb",
                       boxShadow: selezionato ? "0 4px 16px rgba(45,106,45,0.15)" : "0 1px 4px rgba(0,0,0,0.06)",
-                      transition: "all 0.2s", display: "flex", flexDirection: "column", gap: "0.6rem", cursor: "pointer",
+                      transition: "all 0.2s", display: "flex", flexDirection: "column", gap: "0.6rem",
                     }}
-                    onMouseOver={(e) => {
-                      if (!selezionato) { e.currentTarget.style.border = "2px solid #86b886"; e.currentTarget.style.boxShadow = "0 6px 20px rgba(0,0,0,0.1)"; e.currentTarget.style.transform = "translateY(-2px)"; }
-                    }}
-                    onMouseOut={(e) => {
-                      if (!selezionato) { e.currentTarget.style.border = "2px solid #e5e7eb"; e.currentTarget.style.boxShadow = "0 1px 4px rgba(0,0,0,0.06)"; e.currentTarget.style.transform = "translateY(0)"; }
-                    }}
+                    onMouseOver={(e) => { if (!selezionato) { e.currentTarget.style.border = "2px solid #86b886"; e.currentTarget.style.transform = "translateY(-2px)"; } }}
+                    onMouseOut={(e) => { if (!selezionato) { e.currentTarget.style.border = "2px solid #e5e7eb"; e.currentTarget.style.transform = "translateY(0)"; } }}
                   >
-                    <span style={{
-                      display: "inline-block", backgroundColor: colori.bg, color: colori.text,
-                      fontSize: "0.7rem", fontWeight: "700", padding: "0.2rem 0.65rem",
-                      borderRadius: "999px", textTransform: "uppercase", letterSpacing: "0.05em", alignSelf: "flex-start",
-                    }}>
+                    <span style={{ display: "inline-block", backgroundColor: colori.bg, color: colori.text, fontSize: "0.7rem", fontWeight: "700", padding: "0.2rem 0.65rem", borderRadius: "999px", textTransform: "uppercase", letterSpacing: "0.05em", alignSelf: "flex-start" }}>
                       {s.categoria}
                     </span>
-                    <h3 style={{ fontSize: "1rem", fontWeight: "800", color: "#111827", margin: 0, lineHeight: "1.3" }}>
-                      {s.nomeServizio}
-                    </h3>
+                    <h3 style={{ fontSize: "1rem", fontWeight: "800", color: "#111827", margin: 0, lineHeight: "1.3" }}>{s.nomeServizio}</h3>
                     <p style={{ fontSize: "0.8rem", color: "#6b7280", margin: 0 }}>📍 {s.cittaErogazione}</p>
                     <div style={{ height: "1px", backgroundColor: "#f3f4f6" }} />
                     <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
                       <span style={{ fontSize: "1.1rem", fontWeight: "800", color: "#2d6a2d" }}>
                         €{s.tariffaBase}<span style={{ fontSize: "0.75rem", fontWeight: "500", color: "#6b7280" }}>/ora</span>
                       </span>
-                      <span style={{ fontSize: "0.75rem", color: "#9ca3af", backgroundColor: "#f9fafb", padding: "0.2rem 0.6rem", borderRadius: "6px" }}>
-                        ⏱ {s.durataStimata} min
-                      </span>
+                      <span style={{ fontSize: "0.75rem", color: "#9ca3af", backgroundColor: "#f9fafb", padding: "0.2rem 0.6rem", borderRadius: "6px" }}>⏱ {s.durataStimata} min</span>
                     </div>
+                    {/* Bottone Vedi dettagli */}
+                    <button
+                      onClick={() => { setServizioSelezionato(selezionato ? null : s); setSuccessoMsg(""); }}
+                      style={{
+                        marginTop: "0.25rem", padding: "0.55rem", border: "none", borderRadius: "8px",
+                        backgroundColor: selezionato ? "#f3f4f6" : "#2d6a2d",
+                        color: selezionato ? "#374151" : "white",
+                        fontWeight: "700", fontSize: "0.82rem", cursor: "pointer", transition: "background-color 0.2s",
+                      }}
+                    >
+                      {selezionato ? "✕ Chiudi dettagli" : "👁 Vedi dettagli"}
+                    </button>
                   </div>
                 );
               })}
             </div>
 
-            {/* ══ PANNELLO DETTAGLIO ══ */}
+            {/* Pannello dettaglio */}
             {servizioSelezionato && (
               <div style={{
                 flex: "0 0 45%", backgroundColor: "white", borderRadius: "16px",
@@ -205,55 +335,41 @@ function Servizi() {
                 display: "flex", flexDirection: "column", gap: "1.25rem",
                 position: "sticky", top: "1rem",
               }}>
-
                 {/* Header */}
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start" }}>
                   <div>
-                    <span style={{
-                      display: "inline-block",
-                      backgroundColor: categoriaColore(servizioSelezionato.categoria).bg,
-                      color: categoriaColore(servizioSelezionato.categoria).text,
-                      fontSize: "0.7rem", fontWeight: "700", padding: "0.2rem 0.6rem",
-                      borderRadius: "999px", textTransform: "uppercase", letterSpacing: "0.05em", marginBottom: "0.5rem",
-                    }}>
+                    <span style={{ display: "inline-block", backgroundColor: categoriaColore(servizioSelezionato.categoria).bg, color: categoriaColore(servizioSelezionato.categoria).text, fontSize: "0.7rem", fontWeight: "700", padding: "0.2rem 0.6rem", borderRadius: "999px", textTransform: "uppercase", letterSpacing: "0.05em", marginBottom: "0.5rem" }}>
                       {servizioSelezionato.categoria}
                     </span>
-                    <h2 style={{ fontSize: "1.4rem", fontWeight: "800", color: "#111827", margin: 0, lineHeight: "1.2" }}>
+                    <h2 style={{ fontSize: "1.4rem", fontWeight: "800", color: "#111827", margin: 0 }}>
                       {servizioSelezionato.nomeServizio}
                     </h2>
                   </div>
-                  <button
-                    onClick={() => setServizioSelezionato(null)}
-                    style={{
-                      background: "#f3f4f6", border: "none", borderRadius: "8px",
-                      width: "32px", height: "32px", cursor: "pointer",
-                      fontSize: "1rem", color: "#6b7280", flexShrink: 0,
-                      display: "flex", alignItems: "center", justifyContent: "center",
-                    }}
-                  >×</button>
+                  <button onClick={() => setServizioSelezionato(null)}
+                    style={{ background: "#f3f4f6", border: "none", borderRadius: "8px", width: "32px", height: "32px", cursor: "pointer", fontSize: "1rem", color: "#6b7280", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                    ×
+                  </button>
                 </div>
 
                 {/* Chips */}
                 <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap" }}>
                   <div style={{ backgroundColor: "#f0fdf4", border: "1px solid #bbf7d0", borderRadius: "10px", padding: "0.5rem 0.875rem" }}>
-                    <div style={{ fontSize: "0.7rem", color: "#6b7280", fontWeight: "600", marginBottom: "0.1rem" }}>TARIFFA</div>
+                    <div style={{ fontSize: "0.7rem", color: "#6b7280", fontWeight: "600" }}>TARIFFA</div>
                     <div style={{ fontSize: "1.1rem", fontWeight: "800", color: "#2d6a2d" }}>€{servizioSelezionato.tariffaBase}/ora</div>
                   </div>
                   <div style={{ backgroundColor: "#f8faff", border: "1px solid #dbeafe", borderRadius: "10px", padding: "0.5rem 0.875rem" }}>
-                    <div style={{ fontSize: "0.7rem", color: "#6b7280", fontWeight: "600", marginBottom: "0.1rem" }}>DURATA</div>
+                    <div style={{ fontSize: "0.7rem", color: "#6b7280", fontWeight: "600" }}>DURATA</div>
                     <div style={{ fontSize: "1.1rem", fontWeight: "800", color: "#1e40af" }}>{servizioSelezionato.durataStimata} min</div>
                   </div>
                   <div style={{ backgroundColor: "#fefce8", border: "1px solid #fef08a", borderRadius: "10px", padding: "0.5rem 0.875rem" }}>
-                    <div style={{ fontSize: "0.7rem", color: "#6b7280", fontWeight: "600", marginBottom: "0.1rem" }}>CITTÀ</div>
+                    <div style={{ fontSize: "0.7rem", color: "#6b7280", fontWeight: "600" }}>CITTÀ</div>
                     <div style={{ fontSize: "1rem", fontWeight: "700", color: "#92400e" }}>{servizioSelezionato.cittaErogazione}</div>
                   </div>
                 </div>
 
                 {/* Descrizione */}
                 <div>
-                  <p style={{ fontSize: "0.75rem", fontWeight: "700", color: "#9ca3af", textTransform: "uppercase", letterSpacing: "0.05em", marginBottom: "0.5rem" }}>
-                    Descrizione
-                  </p>
+                  <p style={{ fontSize: "0.75rem", fontWeight: "700", color: "#9ca3af", textTransform: "uppercase", letterSpacing: "0.05em", marginBottom: "0.5rem" }}>Descrizione</p>
                   <p style={{ fontSize: "0.9rem", color: "#374151", lineHeight: "1.7", backgroundColor: "#f9fafb", borderRadius: "10px", padding: "1rem", margin: 0 }}>
                     {servizioSelezionato.descrizione}
                   </p>
@@ -263,9 +379,7 @@ function Servizi() {
 
                 {/* Fornitore */}
                 <div>
-                  <p style={{ fontSize: "0.75rem", fontWeight: "700", color: "#9ca3af", textTransform: "uppercase", letterSpacing: "0.05em", marginBottom: "0.75rem" }}>
-                    Fornitore
-                  </p>
+                  <p style={{ fontSize: "0.75rem", fontWeight: "700", color: "#9ca3af", textTransform: "uppercase", letterSpacing: "0.05em", marginBottom: "0.75rem" }}>Fornitore</p>
                   <div style={{ display: "flex", alignItems: "center", gap: "0.75rem" }}>
                     <div style={{ width: "42px", height: "42px", borderRadius: "999px", backgroundColor: "#e5e7eb", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
                       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="24" height="24" fill="none">
@@ -284,22 +398,21 @@ function Servizi() {
                   </div>
                 </div>
 
-                {/* Bottone contatta */}
-                {servizioSelezionato.telefonoFornitore && (
-                  <a
-                    href={`tel:${servizioSelezionato.telefonoFornitore}`}
-                    style={{
-                      display: "block", textAlign: "center", backgroundColor: "#2d6a2d", color: "white",
-                      borderRadius: "10px", padding: "0.75rem", fontWeight: "700", fontSize: "0.9rem",
-                      textDecoration: "none", transition: "background-color 0.2s",
-                    }}
-                    onMouseOver={(e) => e.currentTarget.style.backgroundColor = "#1f4d1f"}
-                    onMouseOut={(e) => e.currentTarget.style.backgroundColor = "#2d6a2d"}
-                  >
-                    📞 Contatta fornitore
-                  </a>
-                )}
-
+                {/* Bottone PRENOTA */}
+                <button
+                  onClick={() => { setModalKey(k => k + 1); setShowModal(true); }}
+                  style={{
+                    display: "block", width: "100%", textAlign: "center",
+                    backgroundColor: "#2d6a2d", color: "white",
+                    border: "none", borderRadius: "10px", padding: "0.875rem",
+                    fontWeight: "700", fontSize: "1rem", cursor: "pointer",
+                    transition: "background-color 0.2s",
+                  }}
+                  onMouseOver={(e) => e.currentTarget.style.backgroundColor = "#1f4d1f"}
+                  onMouseOut={(e) => e.currentTarget.style.backgroundColor = "#2d6a2d"}
+                >
+                  📅 Prenota questo servizio
+                </button>
               </div>
             )}
           </div>

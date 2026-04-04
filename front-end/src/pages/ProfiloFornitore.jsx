@@ -1,165 +1,126 @@
 // ============================================================
-// ProfiloFornitore.jsx — Pagina profilo del fornitore di servizi
-// Usa il componente ProfiloBase (src/components)
-// Ha due campiExtra rispetto all'anziano:
-//   - partitaIvaFornitore
-//   - abbonamento
-// API usate:
-//   GET /api/Fornitore/DettaglioFornitore → carica i dati fornitore
-//   PUT /api/Utente/UpdateProfilo         → salva le modifiche comuni
+// ProfiloFornitore.jsx — Profilo del fornitore di servizi
+// Aggiunto link "Prenotazioni ricevute" sotto il profilo
 // ============================================================
 
-import { useState, useEffect } from "react";               // useState per stati, useEffect per caricamento
-import NavbarFornitore from "../components/NavbarFornitore"; // navbar senza ricerca, specifica fornitore
-import Footer from "../components/Footer";                  // footer condiviso
-import ProfiloBase from "../components/ProfiloBase";        // componente riutilizzabile del profilo
-import { updateProfilo, getFornitore } from "../api/authApi"; // API centralizzate
+import { useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
+import NavbarFornitore from "../components/NavbarFornitore";
+import Footer from "../components/Footer";
+import ProfiloBase from "../components/ProfiloBase";
+import { updateProfilo, getFornitore } from "../api/authApi";
 
 function ProfiloFornitore() {
-
-  // utente: contiene tutti i dati ricevuti dall'API fornitore (tutti i campi)
+  const navigate = useNavigate();
   const [utente, setUtente] = useState(null);
-
-  // modificaAttiva: true = mostra gli input modificabili, false = mostra i valori in sola lettura
   const [modificaAttiva, setModificaAttiva] = useState(false);
-
-  // form: i tre campi che il fornitore può modificare tramite PUT /api/Utente/UpdateProfilo
-  const [form, setForm] = useState({
-    indirizzo: "",      // indirizzo di residenza del fornitore
-    cittaResidenza: "", // città di residenza del fornitore
-    telefono: "",       // numero di telefono del fornitore
-  });
-
-  // messaggio: testo di conferma mostrato dopo il salvataggio riuscito
+  const [form, setForm] = useState({ indirizzo: "", cittaResidenza: "", telefono: "" });
   const [messaggio, setMessaggio] = useState("");
-
-  // errore: testo di errore mostrato se il caricamento o il salvataggio falliscono
   const [errore, setErrore] = useState("");
-
-  // caricamento: true mentre aspettiamo la risposta dall'API — mostra lo spinner
   const [caricamento, setCaricamento] = useState(true);
 
-  // ─────────────────────────────────────────────────────────
-  // EFFETTO: carica i dati del fornitore al primo render
-  // [] vuoto = si esegue una sola volta al montaggio del componente
-  // Chiama getFornitore() → GET /api/Fornitore/DettaglioFornitore
-  // ─────────────────────────────────────────────────────────
   useEffect(() => {
     const caricaDati = async () => {
       try {
-        const profilo = await getFornitore(); // chiama l'API e attende la risposta
-        setUtente(profilo);                   // salva tutti i dati nello stato utente
-
-        // pre-compila il form con i valori attuali del fornitore
-        // così l'utente vede i dati già inseriti quando attiva la modifica
+        const profilo = await getFornitore();
+        setUtente(profilo);
         setForm({
-          indirizzo:      profilo.indirizzo      || "", // usa "" se il campo è null/undefined
+          indirizzo: profilo.indirizzo || "",
           cittaResidenza: profilo.cittaResidenza || "",
-          telefono:       profilo.telefono       || "",
+          telefono: profilo.telefono || "",
         });
       } catch (err) {
-        setErrore("Impossibile caricare i dati del profilo."); // mostra errore all'utente
-        console.error(err);                                     // stampa dettagli in console
+        setErrore("Impossibile caricare i dati del profilo.");
+        console.error(err);
       } finally {
-        setCaricamento(false); // in ogni caso spegne lo spinner (successo o errore)
+        setCaricamento(false);
       }
     };
-    caricaDati(); // esegui il caricamento
-  }, []); // [] = esegui solo al primo render
+    caricaDati();
+  }, []);
 
-  // ─────────────────────────────────────────────────────────
-  // FUNZIONE: handleSalva
-  // Chiamata quando il fornitore preme "Salva"
-  // Chiama updateProfilo() → PUT /api/Utente/UpdateProfilo
-  // I campi partitaIva e abbonamento sono solo lettura — non vengono inviati
-  // ─────────────────────────────────────────────────────────
   const handleSalva = async () => {
-    setMessaggio(""); // pulisce eventuali messaggi di successo precedenti
-    setErrore("");    // pulisce eventuali messaggi di errore precedenti
-
+    setMessaggio(""); setErrore("");
     try {
-      await updateProfilo(form); // invia { indirizzo, cittaResidenza, telefono } al backend
-
-      // aggiorna i dati locali con i nuovi valori
-      // ...prev mantiene i campi non modificabili (partitaIva, abbonamento, ecc.)
+      await updateProfilo(form);
       setUtente((prev) => ({ ...prev, ...form }));
-
-      setModificaAttiva(false);                            // chiude la modalità modifica
-      setMessaggio("✅ Profilo aggiornato con successo!"); // mostra conferma verde
+      setModificaAttiva(false);
+      setMessaggio("✅ Profilo aggiornato con successo!");
     } catch (err) {
-      setErrore("❌ Errore durante il salvataggio. Riprova."); // mostra errore rosso
+      setErrore("❌ Errore durante il salvataggio. Riprova.");
       console.error(err);
     }
   };
 
-  // ─────────────────────────────────────────────────────────
-  // FUNZIONE: handleAnnulla
-  // Ripristina i valori originali nel form e chiude la modifica
-  // Usata quando il fornitore preme "Annulla" senza salvare
-  // ─────────────────────────────────────────────────────────
   const handleAnnulla = () => {
-    // ripristina i valori dell'oggetto utente (quelli originali prima della modifica)
     setForm({
-      indirizzo:      utente.indirizzo      || "",
+      indirizzo: utente.indirizzo || "",
       cittaResidenza: utente.cittaResidenza || "",
-      telefono:       utente.telefono       || "",
+      telefono: utente.telefono || "",
     });
-    setModificaAttiva(false); // chiude la modalità modifica
-    setMessaggio("");         // pulisce messaggi di successo
-    setErrore("");            // pulisce messaggi di errore
+    setModificaAttiva(false);
+    setMessaggio(""); setErrore("");
   };
 
-  // ─────────────────────────────────────────────────────────
-  // campiExtra: i due campi aggiuntivi del fornitore rispetto all'anziano
-  // Vengono mostrati in sola lettura nella sezione "Dati personali" di ProfiloBase
-  // label = etichetta mostrata all'utente
-  // chiave = nome del campo nell'oggetto utente restituito dall'API
-  // ─────────────────────────────────────────────────────────
   const campiExtra = [
-    { label: "Partita IVA",        chiave: "partitaIvaFornitore" }, // stringa — es. "12345678901"
-    { label: "Abbonamento attivo", chiave: "abbonamento" },          // boolean → String() → "true"/"false"
+    { label: "Partita IVA",        chiave: "partitaIvaFornitore" },
+    { label: "Abbonamento attivo", chiave: "abbonamento" },
   ];
 
   return (
-    // min-h-screen = almeno alta quanto lo schermo | bg-[#f0f4e8] = sfondo verde pallido
-    // flex flex-col = dispone navbar, main e footer in colonna
     <div className="min-h-screen bg-[#f0f4e8] flex flex-col">
-
-      {/* NavbarFornitore: senza barra di ricerca, profilo → /profilo-fornitore */}
-      {/* passiamo il nome per il saluto "ciao [nome]!" */}
       <NavbarFornitore nomeUtente={utente?.nome} />
+      <main className="flex-1 flex flex-col items-center px-4 py-16 gap-6">
 
-      {/* main: flex-1 = occupa tutto lo spazio tra navbar e footer */}
-      {/* flex justify-center = centra il box del profilo orizzontalmente */}
-      {/* py-16 = padding verticale generoso | px-4 = padding orizzontale su mobile */}
-      <main className="flex-1 flex justify-center px-4 py-16">
-
-        {/*
-          ProfiloBase: componente riutilizzabile condiviso con ProfiloAnziano
-          Differenza: campiExtra aggiunge partitaIva e abbonamento in sola lettura
-          Tutti gli altri campi (comuni) si gestiscono uguale all'anziano
-        */}
         <ProfiloBase
-          utente={utente}                        // tutti i dati del fornitore dall'API
-          form={form}                            // stato dei campi modificabili
-          setForm={setForm}                      // aggiorna il form ad ogni modifica
-          onSalva={handleSalva}                  // chiamata al click su "Salva"
-          onAnnulla={handleAnnulla}              // chiamata al click su "Annulla"
-          modificaAttiva={modificaAttiva}        // true = mostra input, false = mostra valori
-          setModificaAttiva={setModificaAttiva}  // attiva/disattiva la modalità modifica
-          messaggio={messaggio}                  // messaggio di successo dopo il salvataggio
-          errore={errore}                        // messaggio di errore
-          caricamento={caricamento}              // true mentre carica → mostra spinner
-          campiExtra={campiExtra}                // partitaIva + abbonamento in sola lettura
+          utente={utente}
+          form={form}
+          setForm={setForm}
+          onSalva={handleSalva}
+          onAnnulla={handleAnnulla}
+          modificaAttiva={modificaAttiva}
+          setModificaAttiva={setModificaAttiva}
+          messaggio={messaggio}
+          errore={errore}
+          caricamento={caricamento}
+          campiExtra={campiExtra}
         />
 
+        {/* ── Link Prenotazioni ricevute ── */}
+        {!caricamento && utente && (
+          <div
+            style={{
+              width: "100%", maxWidth: "700px",
+              backgroundColor: "white", borderRadius: "16px",
+              border: "1px solid #c8dfc8", padding: "1.5rem 2rem",
+              boxSizing: "border-box",
+            }}
+          >
+            <h2 style={{ fontSize: "1rem", fontWeight: "700", color: "#5a7a5a", margin: "0 0 1rem 0" }}>
+              📋 Prenotazioni ricevute
+            </h2>
+            <p style={{ fontSize: "0.875rem", color: "#6b7280", margin: "0 0 1rem 0" }}>
+              Visualizza le prenotazioni dei clienti, accettale, rifiutale o proponi una data alternativa.
+            </p>
+            <button
+              onClick={() => navigate("/prenotazioni-fornitore")}
+              style={{
+                padding: "0.75rem 2rem", backgroundColor: "#5a7a5a", color: "white",
+                border: "none", borderRadius: "999px", fontWeight: "700",
+                fontSize: "0.9rem", cursor: "pointer",
+              }}
+              onMouseOver={(e) => e.currentTarget.style.backgroundColor = "#3a6b3a"}
+              onMouseOut={(e) => e.currentTarget.style.backgroundColor = "#5a7a5a"}
+            >
+              Vai alle prenotazioni ricevute →
+            </button>
+          </div>
+        )}
+
       </main>
-
-      {/* Footer condiviso con le altre pagine */}
       <Footer />
-
     </div>
   );
 }
 
-export default ProfiloFornitore; // esporta il componente per il router (App.jsx)
+export default ProfiloFornitore;

@@ -1,8 +1,5 @@
 // ============================================================
 // App.jsx — File principale dell'applicazione
-// Qui definiamo tutte le "rotte" (pagine) dell'app
-// React Router si occupa di mostrare la pagina giusta
-// in base all'URL del browser
 // ============================================================
 
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
@@ -16,9 +13,11 @@ import HomeAnziano from "./pages/HomeAnziano";
 import HomeFornitore from "./pages/HomeFornitore";
 import ServiziFornitore from "./pages/ServiziFornitore";
 import Servizi from "./pages/Servizi";
-import TuttiServizi from "./pages/TuttiServizi";   // ← NUOVO
+import TuttiServizi from "./pages/TuttiServizi";
 import ProfiloAnziano from "./pages/ProfiloAnziano";
 import ProfiloFornitore from "./pages/ProfiloFornitore";
+import MiePrenotazioniAnziano from "./pages/MiePrenotazioniAnziano";
+import MiePrenotazioniFornitore from "./pages/MiePrenotazioniFornitore";
 
 // Pagine legali
 import PrivacyPolicy from "./pages/PrivacyPolicy";
@@ -29,19 +28,16 @@ import ChiSiamo from "./pages/ChiSiamo";
 import Contatti from "./pages/Contatti";
 
 // ─────────────────────────────────────────────────────────
-// COMPONENTE: ProtectedRoute
-// Protegge le pagine che richiedono il login
+// ProtectedRoute — protegge le pagine che richiedono login
 // ─────────────────────────────────────────────────────────
 const ProtectedRoute = ({ children }) => {
   const isLoggato = sessionStorage.getItem("loggato") === "true";
-  if (!isLoggato) {
-    return <Navigate to="/login" replace />;
-  }
+  if (!isLoggato) return <Navigate to="/login" replace />;
   return children;
 };
 
 // ─────────────────────────────────────────────────────────
-// COMPONENTE PRINCIPALE: App
+// App — componente principale con tutte le rotte
 // ─────────────────────────────────────────────────────────
 function App() {
   return (
@@ -59,20 +55,22 @@ function App() {
         <Route path="/chi-siamo" element={<ChiSiamo />} />
         <Route path="/contatti" element={<Contatti />} />
 
-        {/* ── PAGINE PROTETTE ── */}
+        {/* ── PAGINE PROTETTE — ANZIANO ── */}
+        <Route path="/home-anziano"       element={<ProtectedRoute><HomeAnziano /></ProtectedRoute>} />
+        <Route path="/servizi"            element={<ProtectedRoute><Servizi /></ProtectedRoute>} />
+        <Route path="/tutti-servizi"      element={<ProtectedRoute><TuttiServizi /></ProtectedRoute>} />
+        <Route path="/profilo"            element={<ProtectedRoute><ProfiloAnziano /></ProtectedRoute>} />
 
-        <Route path="/home-anziano" element={<ProtectedRoute><HomeAnziano /></ProtectedRoute>} />
-        <Route path="/home-fornitore" element={<ProtectedRoute><HomeFornitore /></ProtectedRoute>} />
+        {/* /mie-prenotazioni — lista prenotazioni effettuate dall'anziano */}
+        <Route path="/mie-prenotazioni"   element={<ProtectedRoute><MiePrenotazioniAnziano /></ProtectedRoute>} />
 
-        {/* /servizi = ricerca per testo dalla navbar (esistente) */}
-        <Route path="/servizi" element={<ProtectedRoute><Servizi /></ProtectedRoute>} />
+        {/* ── PAGINE PROTETTE — FORNITORE ── */}
+        <Route path="/home-fornitore"        element={<ProtectedRoute><HomeFornitore /></ProtectedRoute>} />
+        <Route path="/servizi-fornitore"     element={<ProtectedRoute><ServiziFornitore /></ProtectedRoute>} />
+        <Route path="/profilo-fornitore"     element={<ProtectedRoute><ProfiloFornitore /></ProtectedRoute>} />
 
-        {/* /tutti-servizi = catalogo completo con filtri e ordinamento (NUOVO) */}
-        <Route path="/tutti-servizi" element={<ProtectedRoute><TuttiServizi /></ProtectedRoute>} />
-
-        <Route path="/servizi-fornitore" element={<ProtectedRoute><ServiziFornitore /></ProtectedRoute>} />
-        <Route path="/profilo-fornitore" element={<ProtectedRoute><ProfiloFornitore /></ProtectedRoute>} />
-        <Route path="/profilo" element={<ProtectedRoute><ProfiloAnziano /></ProtectedRoute>} />
+        {/* /prenotazioni-fornitore — lista prenotazioni ricevute dal fornitore */}
+        <Route path="/prenotazioni-fornitore" element={<ProtectedRoute><MiePrenotazioniFornitore /></ProtectedRoute>} />
 
         {/* Fallback */}
         <Route path="*" element={<Navigate to="/" replace />} />

@@ -140,7 +140,7 @@ function Navbar({ nomeUtente: nomeUtenteProp }) {
               </button>
 
               <button
-                onClick={() => { setMenuAperto(false); navigate("/prenotazioni"); }}
+                onClick={() => { setMenuAperto(false); navigate("/mie-prenotazioni"); }}
                 className="w-full text-left px-4 py-3 text-sm text-gray-600 hover:bg-gray-50 border-b border-gray-100 transition-colors"
               >
                 Le mie prenotazioni
