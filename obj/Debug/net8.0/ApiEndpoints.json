@@ -59,67 +59,6 @@
   },
   {
     "ContainingType": "WebApplicationSenioCare.Controllers.FornitoreController",
-    "Method": "GetTuttiFornitori",
-    "RelativePath": "api/Fornitore/AllFornitori",
-    "HttpMethod": "GET",
-    "IsController": true,
-    "Order": 0,
-    "Parameters": [],
-    "ReturnTypes": [
-      {
-        "Type": "System.Collections.Generic.List\u00601[[WebApplicationSenioCare.ModelsDto.FornitoreDto, WebApplicationSenioCare, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
-        "MediaTypes": [
-          "text/plain",
-          "application/json",
-          "text/json"
-        ],
-        "StatusCode": 200
-      }
-    ]
-  },
-  {
-    "ContainingType": "WebApplicationSenioCare.Controllers.FornitoreController",
-    "Method": "CercaFornitori",
-    "RelativePath": "api/Fornitore/CercaFornitore",
-    "HttpMethod": "GET",
-    "IsController": true,
-    "Order": 0,
-    "Parameters": [
-      {
-        "Name": "citta",
-        "Type": "System.String",
-        "IsRequired": false
-      },
-      {
-        "Name": "genere",
-        "Type": "System.String",
-        "IsRequired": false
-      },
-      {
-        "Name": "nome",
-        "Type": "System.String",
-        "IsRequired": false
-      },
-      {
-        "Name": "cognome",
-        "Type": "System.String",
-        "IsRequired": false
-      }
-    ],
-    "ReturnTypes": [
-      {
-        "Type": "System.Collections.Generic.List\u00601[[WebApplicationSenioCare.ModelsDto.FornitoreDto, WebApplicationSenioCare, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
-        "MediaTypes": [
-          "text/plain",
-          "application/json",
-          "text/json"
-        ],
-        "StatusCode": 200
-      }
-    ]
-  },
-  {
-    "ContainingType": "WebApplicationSenioCare.Controllers.FornitoreController",
     "Method": "GetFornitoreDettaglio",
     "RelativePath": "api/Fornitore/DettaglioFornitore",
     "HttpMethod": "GET",
@@ -149,37 +88,6 @@
     "ReturnTypes": [
       {
         "Type": "System.Boolean",
-        "MediaTypes": [
-          "text/plain",
-          "application/json",
-          "text/json"
-        ],
-        "StatusCode": 200
-      }
-    ]
-  },
-  {
-    "ContainingType": "WebApplicationSenioCare.Controllers.FornitoreController",
-    "Method": "GetFornitoriOrdinati",
-    "RelativePath": "api/Fornitore/Ordinati",
-    "HttpMethod": "GET",
-    "IsController": true,
-    "Order": 0,
-    "Parameters": [
-      {
-        "Name": "ordinaPer",
-        "Type": "System.String",
-        "IsRequired": false
-      },
-      {
-        "Name": "direzione",
-        "Type": "System.String",
-        "IsRequired": false
-      }
-    ],
-    "ReturnTypes": [
-      {
-        "Type": "System.Collections.Generic.List\u00601[[WebApplicationSenioCare.ModelsDto.FornitoreDto, WebApplicationSenioCare, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
         "MediaTypes": [
           "text/plain",
           "application/json",

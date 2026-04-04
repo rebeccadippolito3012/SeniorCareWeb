@@ -5,10 +5,6 @@
     {
       "AbsoluteMoniker": "D:0:0:{9F8758FF-6389-455F-81DD-1246869063A6}|WebApplicationSenioCare.csproj|c:\\users\\rebecca\\desktop\\seniorcare\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{9F8758FF-6389-455F-81DD-1246869063A6}|WebApplicationSenioCare.csproj|solutionrelative:program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{9F8758FF-6389-455F-81DD-1246869063A6}|WebApplicationSenioCare.csproj|c:\\users\\rebecca\\desktop\\seniorcare\\webapplicationseniocare.http||{5703B403-55E7-4C63-8C88-A8F52C7A45C5}",
-      "RelativeMoniker": "D:0:0:{9F8758FF-6389-455F-81DD-1246869063A6}|WebApplicationSenioCare.csproj|solutionrelative:webapplicationseniocare.http||{5703B403-55E7-4C63-8C88-A8F52C7A45C5}"
     }
   ],
   "DocumentGroupContainers": [
@@ -28,22 +24,9 @@
               "RelativeDocumentMoniker": "Program.cs",
               "ToolTip": "C:\\Users\\Rebecca\\Desktop\\SeniorCare\\Program.cs",
               "RelativeToolTip": "Program.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAAkAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-04-04T01:00:03.095Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "WebApplicationSenioCare.http",
-              "DocumentMoniker": "C:\\Users\\Rebecca\\Desktop\\SeniorCare\\WebApplicationSenioCare.http",
-              "RelativeDocumentMoniker": "WebApplicationSenioCare.http",
-              "ToolTip": "C:\\Users\\Rebecca\\Desktop\\SeniorCare\\WebApplicationSenioCare.http",
-              "RelativeToolTip": "WebApplicationSenioCare.http",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003502|",
-              "WhenOpened": "2026-04-04T00:57:35.649Z",
+              "WhenOpened": "2026-04-04T02:43:34.558Z",
               "EditorCaption": ""
             }
           ]
