@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("WebApplicationSenioCare")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Release")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+9e4935d100d0e1da4b54a5e4c7ea0e4b29a4f93b")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+66eeec6f68d412220fafa6f29f3e1189aa0465ed")]
 [assembly: System.Reflection.AssemblyProductAttribute("WebApplicationSenioCare")]
 [assembly: System.Reflection.AssemblyTitleAttribute("WebApplicationSenioCare")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

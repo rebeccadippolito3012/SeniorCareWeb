@@ -1,8 +1,8 @@
 // ============================================================
 // RegisterFornitore.jsx — Pagina 5: Registrazione Fornitore
 // Come RegisterUtente ma con 2 campi in più:
-// - partitaIvaFornitore
-// - abbonamento (boolean: true/false)
+//   - partitaIvaFornitore: stringa con il numero di Partita IVA
+//   - abbonamento: boolean (true/false) → gestito con checkbox
 // API: POST /api/auth/register-fornitore
 // ============================================================
 
@@ -10,53 +10,68 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 
 // Importiamo la funzione specifica per registrare il fornitore
+// (diversa da registerUtente: endpoint e dati inviati sono diversi)
 import { registerFornitore } from "../api/authApi";
 
 function RegisterFornitore() {
+  // Hook per la navigazione programmatica tra le pagine
   const navigate = useNavigate();
 
   // ── STATO: formData ──
-  // 10 campi base + 2 campi extra del fornitore = 12 campi totali
+  // 10 campi base (identici a RegisterUtente) + 2 campi extra del fornitore = 12 campi totali.
+  // abbonamento è l'unico campo booleano: tutti gli altri sono stringhe.
   const [formData, setFormData] = useState({
-    codiceFiscale: "",        // Codice Fiscale
+    codiceFiscale: "",        // Codice Fiscale (16 caratteri)
     nome: "",                 // Nome
     cognome: "",              // Cognome
-    dataNascita: "",          // Data di nascita
-    genere: "",               // Genere (M o F)
+    dataNascita: "",          // Data di nascita (YYYY-MM-DD)
+    genere: "",               // Genere: "M" o "F"
     indirizzo: "",            // Indirizzo
     cittaResidenza: "",       // Città di residenza
     telefono: "",             // Telefono
     email: "",                // Email
     password: "",             // Password
-    partitaIvaFornitore: "",  // Partita IVA — solo per il fornitore
-    abbonamento: false,       // Abbonamento — booleano (true/false)
-                              // verrà aggiornato quando il fornitore inserisce un servizio
+    partitaIvaFornitore: "",  // Partita IVA — campo esclusivo del fornitore
+    abbonamento: false,       // Abbonamento — booleano; inizia a false.
+                              // Verrà aggiornato automaticamente quando
+                              // il fornitore inserisce il suo primo servizio.
   });
 
+  // Messaggio di errore da mostrare all'utente (vuoto = nessun errore)
   const [errore, setErrore] = useState("");
+
+  // true dopo una registrazione riuscita → mostra il messaggio di conferma
   const [successo, setSuccesso] = useState(false);
+
+  // true mentre aspettiamo la risposta dal backend → blocca il bottone
   const [caricamento, setCaricamento] = useState(false);
+
+  // true = password visibile in chiaro | false = nascosta con asterischi
   const [mostraPassword, setMostraPassword] = useState(false);
 
   // ─────────────────────────────────────────────────────────
   // FUNZIONE: handleChange
-  // Gestisce sia i campi di testo normali che il checkbox
-  // Per il checkbox leggiamo e.target.checked invece di e.target.value
+  // Gestisce la modifica di TUTTI i campi del form in un'unica funzione.
+  // La differenza rispetto a RegisterUtente è la gestione del checkbox:
+  //   - Input normali → leggiamo e.target.value (stringa)
+  //   - Checkbox      → leggiamo e.target.checked (true/false)
   // ─────────────────────────────────────────────────────────
   const handleChange = (e) => {
-    // e.target.type === "checkbox" = è un checkbox, non un input testo
+    // Determina il valore da salvare in base al tipo di input
     const valore = e.target.type === "checkbox"
-      ? e.target.checked    // per checkbox leggiamo true/false
-      : e.target.value;     // per gli altri leggiamo il testo
+      ? e.target.checked    // checkbox → boolean (true se spuntato, false altrimenti)
+      : e.target.value;     // tutti gli altri input → stringa con il testo digitato
 
     setFormData({
-      ...formData,
-      [e.target.name]: valore,
+      ...formData,           // copia tutti i campi esistenti
+      [e.target.name]: valore, // sovrascrive solo il campo modificato
     });
   };
 
   // ─────────────────────────────────────────────────────────
-  // FUNZIONE: pulisciForm — azzera tutti i campi
+  // FUNZIONE: pulisciForm
+  // Resetta tutti i 12 campi ai valori iniziali.
+  // abbonamento torna a false (boolean), gli altri a stringa vuota.
   // ─────────────────────────────────────────────────────────
   const pulisciForm = () => {
     setFormData({
@@ -76,45 +91,60 @@ function RegisterFornitore() {
   };
 
   // ─────────────────────────────────────────────────────────
-  // FUNZIONE: handleSubmit — invia la registrazione al backend
+  // FUNZIONE: handleSubmit
+  // Chiamata al click del bottone "REGISTRATI".
+  // Valida i campi, chiama l'API e gestisce successo ed errore.
   // ─────────────────────────────────────────────────────────
   const handleSubmit = async () => {
-    setErrore("");
+    setErrore(""); // Puliamo eventuali errori precedenti
 
-
-    // Controlliamo che tutti i campi di testo siano compilati
+    // ── Validazione: solo i campi di TESTO devono essere compilati ──
+    // Escludiamo "abbonamento" dalla validazione perché è un booleano:
+    // un checkbox non spuntato (false) è comunque un valore valido.
+    // Destrutturiamo formData per separare abbonamento dagli altri campi.
     const { abbonamento, ...campiTesto } = formData;
     const campiVuoti = Object.values(campiTesto).some((v) => !v.trim());
     if (campiVuoti) {
       setErrore("Compila tutti i campi obbligatori.");
-      return;
+      return; // interrompiamo senza chiamare il backend
     }
 
-    setCaricamento(true);
+    setCaricamento(true); // Disabilita il bottone durante la chiamata API
 
     try {
-      // Chiamiamo l'API di registrazione fornitore
-      // formData contiene tutti i 12 campi inclusi partitaIva e abbonamento
+      // Chiamata API: invia tutti i 12 campi al backend
+      // La funzione registerFornitore è in authApi.js e fa la fetch POST
+      // all'endpoint /api/auth/register-fornitore
       await registerFornitore(formData);
 
-      setSuccesso(true);
-      pulisciForm();
+      setSuccesso(true); // mostra il messaggio di conferma
+      pulisciForm();     // svuota il form
 
-      // Dopo 2 secondi andiamo al login
+      // Aspetta 2 secondi poi naviga alla pagina di login
       setTimeout(() => {
         navigate("/login");
       }, 2000);
 
     } catch (err) {
+      // Mostriamo l'errore restituito dal backend
       setErrore(err.message || "Errore durante la registrazione.");
-      pulisciForm();
+      pulisciForm(); // svuotiamo il form anche in caso di errore
     } finally {
-      setCaricamento(false);
+      // Il blocco finally si esegue sempre (successo o errore)
+      setCaricamento(false); // riabilita il bottone in ogni caso
     }
   };
 
   // ─────────────────────────────────────────────────────────
   // RENDER
+  // Struttura della pagina:
+  //   1. Logo
+  //   2. Titolo
+  //   3. Griglia con i 12 campi (3 colonne su desktop)
+  //      → i campi extra rispetto a RegisterUtente sono:
+  //         abbonamento (checkbox) e partitaIvaFornitore (input testo)
+  //   4. Messaggi di errore / successo
+  //   5. Bottone REGISTRATI + link torna indietro
   // ─────────────────────────────────────────────────────────
   return (
     <div className="min-h-screen bg-[#f0f4e8] flex flex-col items-center py-10 px-6">
@@ -131,7 +161,11 @@ function RegisterFornitore() {
         Registrazione Fornitore
       </h1>
 
-      {/* ── GRIGLIA CAMPI — 3 colonne come nel mockup ── */}
+      {/*
+        ── GRIGLIA CAMPI ──
+        1 colonna su mobile, 3 colonne su desktop (md:grid-cols-3).
+        I campi seguono lo stesso ordine di posizione del mockup.
+      */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4 w-full max-w-4xl">
 
         {/* ── Campo Nome ── */}
@@ -144,7 +178,12 @@ function RegisterFornitore() {
           className="text-lg p-4 border-2 border-gray-800 rounded-lg bg-white focus:outline-none focus:border-[#3bb8f0] transition-colors"
         />
 
-        {/* ── Campo Genere ── */}
+        {/*
+          ── Campo Genere ──
+          <select> con opzione placeholder disabilitata.
+          La classe cambia colore per simulare un placeholder (grigio chiaro)
+          finché non viene effettuata una scelta.
+        */}
         <select
           name="genere"
           value={formData.genere}
@@ -158,7 +197,7 @@ function RegisterFornitore() {
           <option value="M">Maschio</option>
         </select>
 
-        {/* ── Campo Telefono ── */}
+        {/* ── Campo Telefono ── type="tel" attiva tastiera numerica su mobile */}
         <input
           type="tel"
           name="telefono"
@@ -198,7 +237,7 @@ function RegisterFornitore() {
           className="text-lg p-4 border-2 border-gray-800 rounded-lg bg-white focus:outline-none focus:border-[#3bb8f0] transition-colors"
         />
 
-        {/* ── Campo Codice Fiscale ── */}
+        {/* ── Campo Codice Fiscale ── uppercase = visualizzazione in maiuscolo */}
         <input
           type="text"
           name="codiceFiscale"
@@ -218,7 +257,11 @@ function RegisterFornitore() {
           className="text-lg p-4 border-2 border-gray-800 rounded-lg bg-white focus:outline-none focus:border-[#3bb8f0] transition-colors"
         />
 
-        {/* ── Campo Password ── */}
+        {/*
+          ── Campo Password con toggle visibilità ──
+          Il div ha "relative" per il posizionamento assoluto del bottone occhio.
+          pr-14 = padding destra per non sovrapporre il testo al bottone.
+        */}
         <div className="relative">
           <input
             type={mostraPassword ? "text" : "password"}
@@ -228,6 +271,7 @@ function RegisterFornitore() {
             onChange={handleChange}
             className="w-full text-lg p-4 pr-14 border-2 border-gray-800 rounded-lg bg-white focus:outline-none focus:border-[#3bb8f0] transition-colors"
           />
+          {/* type="button" previene il submit del form al click */}
           <button
             type="button"
             onClick={() => setMostraPassword(!mostraPassword)}
@@ -237,7 +281,7 @@ function RegisterFornitore() {
           </button>
         </div>
 
-        {/* ── Campo Data di Nascita ── */}
+        {/* ── Campo Data di Nascita ── type="date" mostra il selettore nativo */}
         <input
           type="date"
           name="dataNascita"
@@ -246,26 +290,37 @@ function RegisterFornitore() {
           className="text-lg p-4 border-2 border-gray-800 rounded-lg bg-white focus:outline-none focus:border-[#3bb8f0] transition-colors"
         />
 
-        {/* ── Campo Abbonamento ── */}
-        {/* Questo è un campo booleano — usiamo un checkbox stilizzato */}
-        {/* Nel backend si aspetta abbonamento: true/false */}
+        {/*
+          ── Campo Abbonamento (ESCLUSIVO DEL FORNITORE) ──
+          Campo booleano gestito con un <input type="checkbox">.
+          Il div contenitore imita lo stile degli altri input per coerenza grafica.
+
+          Differenze rispetto agli altri campi:
+            - checked={formData.abbonamento} invece di value= (per i checkbox si usa checked)
+            - handleChange legge e.target.checked (boolean) invece di e.target.value (stringa)
+            - w-6 h-6 = checkbox più grande del normale per facilitare il click
+
+          htmlFor="abbonamento" sulla label è collegato a id="abbonamento" sull'input:
+            → cliccando sulla label si spunta/dsspunta automaticamente il checkbox
+        */}
         <div className="flex items-center gap-3 p-4 border-2 border-gray-800 rounded-lg bg-white">
           <input
             type="checkbox"
             name="abbonamento"
-            id="abbonamento"              // id serve per collegare la label
-            checked={formData.abbonamento} // checked per checkbox, non value
+            id="abbonamento"
+            checked={formData.abbonamento}
             onChange={handleChange}
-            // w-6 h-6 = checkbox più grande del solito per gli anziani
             className="w-6 h-6 accent-[#3bb8f0] cursor-pointer"
           />
-          {/* htmlFor collega la label al checkbox — click sulla label = click sul checkbox */}
           <label htmlFor="abbonamento" className="text-lg text-gray-700 cursor-pointer">
             Abbonamento attivo
           </label>
         </div>
 
-        {/* ── Campo Partita IVA ── */}
+        {/*
+          ── Campo Partita IVA (ESCLUSIVO DEL FORNITORE) ──
+          Campo testuale standard, inviato al backend come stringa.
+        */}
         <input
           type="text"
           name="partitaIvaFornitore"
@@ -277,7 +332,11 @@ function RegisterFornitore() {
 
       </div>
 
-      {/* ── MESSAGGI ERRORE / SUCCESSO ── */}
+      {/*
+        ── MESSAGGI ERRORE / SUCCESSO ──
+        Rendering condizionale: il paragrafo appare solo se la variabile
+        contiene un valore "truthy" (stringa non vuota o true).
+      */}
       <div className="mt-6 w-full max-w-4xl">
         {errore && (
           <p className="text-red-600 text-base text-center font-medium mb-4">
@@ -291,8 +350,14 @@ function RegisterFornitore() {
         )}
       </div>
 
-      {/* ── BOTTONE REGISTRATI ── */}
+      {/* ── BOTTONI ── */}
       <div className="mt-4 w-full max-w-sm">
+
+        {/*
+          Bottone principale "REGISTRATI".
+          disabled durante il caricamento per evitare doppi invii.
+          Il testo cambia dinamicamente per informare lo stato dell'operazione.
+        */}
         <button
           onClick={handleSubmit}
           disabled={caricamento}
@@ -301,12 +366,14 @@ function RegisterFornitore() {
           {caricamento ? "Registrazione in corso..." : "REGISTRATI"}
         </button>
 
+        {/* Link testuale per tornare alla pagina di scelta ruolo */}
         <button
           onClick={() => navigate("/chi-sei")}
           className="w-full mt-4 text-gray-600 text-base underline text-center hover:text-gray-800"
         >
           ← Torna indietro
         </button>
+
       </div>
 
     </div>

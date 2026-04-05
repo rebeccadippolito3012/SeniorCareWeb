@@ -4,65 +4,74 @@
 // Ha due bottoni: ACCEDI e REGISTRATI
 // ============================================================
 
-// useNavigate è il hook di React Router per cambiare pagina
-// È come fare window.location.href ma senza ricaricare la pagina
+// useNavigate è il hook di React Router per cambiare pagina programmaticamente
+// A differenza di window.location.href, non causa il ricaricamento completo della pagina
+// ma aggiorna solo il componente visualizzato (comportamento tipico delle SPA)
 import { useNavigate } from "react-router-dom";
 
 function Benvenuto() {
-  // useNavigate ci dà la funzione "navigate" per cambiare pagina
+  // Inizializziamo il hook: navigate è una funzione che accetta un path
+  // es. navigate("/login") porta l'utente alla rotta /login
   const navigate = useNavigate();
 
   return (
-    // Contenitore principale — occupa tutta l'altezza dello schermo
-    // bg-[#f5f5dc] è il colore beige chiaro come nel mockup
-    // flex flex-col = dispone i figli in colonna
-    // items-center = centra orizzontalmente
-    // justify-center = centra verticalmente
+    // Contenitore principale — occupa tutta l'altezza dello schermo (min-h-screen)
+    // bg-[#f0f4e8] = sfondo verde chiarissimo/beige (colore personalizzato con la sintassi [] di Tailwind)
+    // flex flex-col = layout a colonna (figli impilati verticalmente)
+    // items-center = allinea i figli al centro orizzontalmente
+    // justify-center = allinea i figli al centro verticalmente
+    // gap-8 = spazio di 32px tra gli elementi figli
+    // px-6 = padding orizzontale per evitare che il contenuto tocchi i bordi su mobile
     <div className="min-h-screen bg-[#f0f4e8] flex flex-col items-center justify-center gap-8 px-6">
 
       {/* ── SEZIONE LOGO E TITOLO ── */}
       <div className="flex flex-col items-center gap-4">
 
-        {/* Testo di benvenuto sopra il logo */}
+        {/* Titolo di benvenuto */}
         <h1 className="text-4xl font-bold text-gray-800 text-center">
           Benvenuto/a in
         </h1>
 
-        {/* Logo dell'app — preso dalla cartella public/ */}
-        {/* /logo.png funziona perché il file è in public/ */}
+        {/* Logo dell'app — il file logo.png va messo nella cartella public/
+            I file in public/ sono serviti direttamente dal server come asset statici:
+            si referenziano con "/" senza bisogno di import */}
         <img
           src="/logo.png"
           alt="Senior Care Logo"
-          // w-48 = larghezza 192px — abbastanza grande da vedere bene
+          // w-48 = larghezza 192px — abbastanza grande da essere visibile a colpo d'occhio
+          // h-auto = mantiene le proporzioni originali dell'immagine
           className="w-48 h-auto"
         />
 
       </div>
 
       {/* ── SEZIONE BOTTONI ── */}
-      {/* w-full max-w-sm = largo quanto lo schermo ma max 384px */}
+      {/* w-full = occupa tutta la larghezza disponibile */}
+      {/* max-w-sm = ma non supera mai 384px (evita bottoni troppo larghi su desktop) */}
       <div className="flex flex-col gap-4 w-full max-w-sm">
 
         {/* Bottone ACCEDI — porta alla pagina di login */}
         <button
-          // onClick chiama navigate che cambia pagina senza ricaricare
+          // La arrow function dentro onClick viene chiamata solo al click,
+          // non al momento del rendering (se scrivessimo navigate("/login") senza ()=>
+          // verrebbe eseguito subito durante il render — errore comune)
           onClick={() => navigate("/login")}
-          // py-4 = padding verticale grande per essere facile da toccare (anziani)
+          // py-4 = padding verticale generoso → area di tocco grande, importante per utenti anziani
           // text-xl = testo grande per leggibilità
-          // font-bold = grassetto
-          // rounded-xl = bordi arrotondati
-          // bg-[#5b9bd5] = blu come nel mockup di Canva
-          // text-white = testo bianco
-          // hover:bg-[#4a8ac4] = colore leggermente più scuro quando si passa sopra
-          // transition-colors = animazione fluida sul cambio colore
+          // rounded-xl = angoli molto arrotondati, stile moderno e amichevole
+          // bg-[#3bb8f0] = azzurro vivace (colore brand dell'app)
+          // hover:bg-[#2da8e0] = versione leggermente più scura al passaggio del mouse (feedback visivo)
+          // transition-colors = la transizione di colore è animata in modo fluido (0.15s default Tailwind)
+          // shadow-md = ombra media per dare profondità al bottone
           className="py-4 text-xl font-bold rounded-xl bg-[#3bb8f0] text-white hover:bg-[#2da8e0] transition-colors shadow-md"
         >
           ACCEDI
         </button>
 
-        {/* Bottone REGISTRATI — porta alla pagina "Chi sei?" */}
+        {/* Bottone REGISTRATI — porta alla pagina di scelta del ruolo (ChiSei) */}
         <button
           onClick={() => navigate("/chi-sei")}
+          // Stesso stile del bottone ACCEDI per coerenza visiva
           className="py-4 text-xl font-bold rounded-xl bg-[#3bb8f0] text-white hover:bg-[#2da8e0] transition-colors shadow-md"
         >
           REGISTRATI
@@ -74,5 +83,6 @@ function Benvenuto() {
   );
 }
 
-// Esportiamo il componente così App.jsx può importarlo
+// Esportazione di default: permette ad App.jsx di importare il componente con qualsiasi nome
+// es. import Benvenuto from "./pages/Benvenuto"
 export default Benvenuto;

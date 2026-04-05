@@ -5,91 +5,96 @@
 // e lo mandiamo alla homepage giusta
 // ============================================================
 
-// useState = gestisce i dati che cambiano (form, errori, loading)
+// useState = gestisce i dati che cambiano (campi form, errori, stato caricamento, visibilità password)
 import { useState } from "react";
 
-// useNavigate = per cambiare pagina dopo il login
+// useNavigate = hook di React Router per cambiare pagina senza ricaricare
 import { useNavigate } from "react-router-dom";
 
-// Importiamo le funzioni API che abbiamo scritto in authApi.js
+// login = chiama POST /api/auth/login e salva il token JWT nella sessionStorage
+// isFornitore = chiama GET /api/Fornitore/IsUtenteFornitore e restituisce true/false
 import { login, isFornitore } from "../api/authApi";
 
 function Login() {
+
   // ── STATI DEL COMPONENTE ──
 
-  // formData contiene i valori dei campi del form
-  // Inizializziamo con stringhe vuote (form pulito all'inizio)
+  // formData: oggetto con i valori dei campi del form
+  // Usiamo un unico stato oggetto invece di due useState separati per email e password
+  // → aggiornamento unificato con handleChange (pattern comune nei form React)
   const [formData, setFormData] = useState({
-    email: "",       // campo email
-    password: "",    // campo password
+    email: "",
+    password: "",
   });
 
-  // errore contiene il messaggio di errore da mostrare all'utente
-  // stringa vuota = nessun errore
+  // errore: stringa con il messaggio di errore da mostrare all'utente
+  // stringa vuota ("") = nessun errore → il paragrafo di errore non viene renderizzato
   const [errore, setErrore] = useState("");
 
-  // caricamento diventa true mentre aspettiamo la risposta dal backend
-  // serve per disabilitare il bottone e mostrare "Attendere..."
+  // caricamento: true mentre aspettiamo la risposta dal backend
+  // Serve per disabilitare il bottone e mostrare "Attendere..." (feedback all'utente)
   const [caricamento, setCaricamento] = useState(false);
 
-  // mostraPassword controlla se la password è visibile o nascosta
+  // mostraPassword: controlla il type dell'input password ("password" o "text")
   const [mostraPassword, setMostraPassword] = useState(false);
 
-  // useNavigate per cambiare pagina
   const navigate = useNavigate();
 
   // ─────────────────────────────────────────────────────────
   // FUNZIONE: handleChange
-  // Viene chiamata ogni volta che l'utente scrive in un campo
-  // Aggiorna solo il campo che è stato modificato
+  // Aggiorna il campo del form corrispondente al campo modificato dall'utente.
+  // Grazie allo spread operator (...formData) gli altri campi restano invariati.
+  // [e.target.name] è una "computed property key": usa il valore della variabile
+  // come chiave dell'oggetto (es. name="email" → aggiorna formData.email)
   // ─────────────────────────────────────────────────────────
   const handleChange = (e) => {
     setFormData({
-      // ... spread operator — copia tutti i campi esistenti
-      ...formData,
-      // [e.target.name] = il nome del campo (es. "email" o "password")
-      // e.target.value = quello che ha scritto l'utente
-      [e.target.name]: e.target.value,
+      ...formData,              // copia tutti i campi esistenti
+      [e.target.name]: e.target.value, // sovrascrive solo il campo che è cambiato
     });
   };
 
   // ─────────────────────────────────────────────────────────
   // FUNZIONE: handleSubmit
-  // Viene chiamata quando l'utente clicca "ACCEDI"
-  // 1. Chiama l'API di login
-  // 2. Controlla se è fornitore o anziano
-  // 3. Reindirizza alla homepage giusta
+  // Gestisce il tentativo di login:
+  //   1. Valida i campi (non vuoti)
+  //   2. Chiama l'API di login → salva il token JWT
+  //   3. Controlla se l'utente è fornitore o anziano
+  //   4. Reindirizza alla homepage corretta
+  // Il blocco try/catch/finally gestisce gli errori in modo robusto:
+  //   - try: esegue le operazioni principali
+  //   - catch: intercetta qualsiasi errore e lo mostra all'utente
+  //   - finally: viene eseguito SEMPRE (successo o errore) → resetta caricamento
   // ─────────────────────────────────────────────────────────
   const handleSubmit = async () => {
-    // Puliamo eventuali errori precedenti
-    setErrore("");
+    setErrore(""); // pulisce eventuali errori del tentativo precedente
 
-    // Validazione base — controlliamo che i campi non siano vuoti
+    // Validazione lato client: evita chiamate API inutili con campi vuoti
     if (!formData.email || !formData.password) {
       setErrore("Inserisci email e password.");
-      return; // usciamo dalla funzione senza chiamare l'API
+      return; // interrompe la funzione, non prosegue con la chiamata API
     }
 
-    // Attiviamo lo stato di caricamento (mostra "Attendere...")
-    setCaricamento(true);
+    setCaricamento(true); // attiva lo spinner/bottone disabilitato
 
     try {
-      // ── STEP 1: chiamata all'API di login ──
-      // Mandiamo email e password al backend
+      // ── STEP 1: login ──
+      // Invia email e password al backend → se corrette, il token JWT viene
+      // salvato nella sessionStorage direttamente dentro la funzione login()
       await login(formData.email, formData.password);
 
-      // Se arriviamo qui il login è andato a buon fine
-      // Salviamo nel sessionStorage che l'utente è loggato
-      // sessionStorage si svuota alla chiusura del browser
+      // Segniamo esplicitamente nel sessionStorage che l'utente è loggato
+      // Questo flag viene letto da altri componenti (es. NavbarAdattiva) per
+      // sapere se mostrare le voci del menu "loggato" o "non loggato"
       sessionStorage.setItem("loggato", "true");
 
-      // ── STEP 2: controlliamo se è fornitore o anziano ──
-      // Chiamiamo l'API IsUtenteFornitore che restituisce true/false
-      const fornitore = await isFornitore();
+      // ── STEP 2: determina il ruolo ──
+      // Chiamata separata dopo il login perché il ruolo non è incluso nel token
+      const fornitore = await isFornitore(); // GET /api/Fornitore/IsUtenteFornitore → true/false
 
-      // ── STEP 3: salviamo il tipo utente e reindirizziamo alla homepage giusta ──
-      // tipoUtente viene letto da NavbarAdattiva per mostrare la navbar corretta
-      // anche nelle pagine condivise (ChiSiamo, Contatti)
+      // ── STEP 3: salva il tipo e naviga ──
+      // tipoUtente viene letto da NavbarAdattiva nelle pagine condivise
+      // (ChiSiamo, Contatti) per mostrare i link giusti nella navbar
       if (fornitore) {
         sessionStorage.setItem("tipoUtente", "fornitore");
         navigate("/home-fornitore");
@@ -99,25 +104,21 @@ function Login() {
       }
 
     } catch (err) {
-      // Se il login fallisce (credenziali errate, server offline, ecc.)
-      // mostriamo il messaggio di errore all'utente
+      // err.message proviene dal throw in authApi.js (es. "Credenziali errate. Riprova.")
+      // Se per qualche motivo non c'è message, usiamo un fallback generico
       setErrore(err.message || "Errore durante il login. Riprova.");
     } finally {
-      // finally viene eseguito SEMPRE (sia in caso di successo che errore)
-      // Disattiviamo lo stato di caricamento
+      // viene eseguito sempre: sia dopo un login riuscito che dopo un errore
       setCaricamento(false);
     }
 
-    // ── PULIAMO IL FORM dopo il tentativo ──
-    // Azzeriamo i campi per sicurezza (la password soprattutto)
+    // Azzeriamo i campi dopo ogni tentativo per sicurezza
+    // (la password soprattutto non deve restare visibile nel campo)
     setFormData({ email: "", password: "" });
   };
 
-  // ─────────────────────────────────────────────────────────
-  // RENDER — quello che viene mostrato a schermo
-  // ─────────────────────────────────────────────────────────
   return (
-    // Contenitore principale — sfondo beige, tutto centrato
+    // Contenitore principale — sfondo verde chiaro, layout centrato verticalmente e orizzontalmente
     <div className="min-h-screen bg-[#f0f4e8] flex flex-col items-center justify-center gap-8 px-6">
 
       {/* ── LOGO ── */}
@@ -128,57 +129,48 @@ function Login() {
       />
 
       {/* ── FORM DI LOGIN ── */}
-      {/* w-full max-w-sm = larghezza massima 384px, centrato */}
+      {/* max-w-sm = larghezza massima 384px per evitare campi troppo larghi su desktop */}
       <div className="flex flex-col gap-5 w-full max-w-sm">
 
         {/* Campo Email */}
         <input
-          // type="email" attiva la tastiera email su mobile e valida il formato
-          type="email"
-          // name="email" è usato da handleChange per capire quale campo aggiornare
-          name="email"
-          // placeholder = testo grigio visibile quando il campo è vuoto
+          type="email"       // su mobile apre la tastiera con @; il browser valida il formato base
+          name="email"       // corrisponde alla chiave in formData → usato da handleChange
           placeholder="Email"
-          // value = valore controllato da React (sempre aggiornato con lo stato)
-          value={formData.email}
-          // onChange = chiama handleChange ad ogni tasto premuto
-          onChange={handleChange}
-          // text-lg = testo grande per leggibilità degli anziani
-          // p-4 = padding interno generoso per area di tocco più grande
-          // border-2 border-gray-800 = bordo scuro come nel mockup
+          value={formData.email}    // campo controllato: il valore è sempre sincronizzato con lo stato
+          onChange={handleChange}   // aggiorna lo stato ad ogni tasto
+          // text-lg + p-4 = testo e area di tocco grandi, pensati per utenti anziani
+          // focus:border-[#3bb8f0] = bordo azzurro quando il campo è selezionato (feedback visivo)
           className="text-lg p-4 border-2 border-gray-800 rounded-lg bg-white focus:outline-none focus:border-[#3bb8f0] transition-colors"
         />
 
-        {/* Campo Password con toggle mostra/nascondi */}
-        {/* relative = necessario per posizionare il bottone occhio dentro il campo */}
+        {/* Campo Password con bottone mostra/nascondi */}
+        {/* relative sul div padre → permette di posizionare il bottone occhio in modo assoluto */}
         <div className="relative">
           <input
-            // type cambia dinamicamente: "password" nasconde, "text" mostra
-            type={mostraPassword ? "text" : "password"}
+            type={mostraPassword ? "text" : "password"} // "text" mostra i caratteri, "password" li nasconde
             name="password"
             placeholder="Password"
             value={formData.password}
             onChange={handleChange}
-            // pr-14 = padding a destra per fare spazio al bottone occhio
+            // pr-14 = padding a destra extra per fare spazio al bottone occhio (non sovrapposto al testo)
             className="w-full text-lg p-4 pr-14 border-2 border-gray-800 rounded-lg bg-white focus:outline-none focus:border-[#3bb8f0] transition-colors"
           />
 
-          {/* Bottone per mostrare/nascondere la password */}
+          {/* Bottone occhio — mostra o nasconde la password */}
           <button
-            // type="button" evita che il click invii il form
-            type="button"
-            onClick={() => setMostraPassword(!mostraPassword)}
-            // absolute = posizionato in modo assoluto rispetto al div parent
-            // right-4 top-1/2 -translate-y-1/2 = centrato verticalmente a destra
+            type="button" // IMPORTANTE: senza type="button" il click invierebbe il form (comportamento default)
+            onClick={() => setMostraPassword(!mostraPassword)} // toggle: inverte il booleano
+            // absolute + right/top/translate = posizionato a destra, centrato verticalmente nel campo
             className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-800"
           >
-            {/* Mostriamo un'icona diversa in base allo stato */}
+            {/* Emoji diversa in base allo stato: occhio aperto = visibile, scimmietta = nascosta */}
             {mostraPassword ? "🙈" : "👁️"}
           </button>
         </div>
 
-        {/* Messaggio di errore — visibile solo se errore non è vuoto */}
-        {/* && è il modo React di fare "mostra solo se la condizione è vera" */}
+        {/* Messaggio di errore — renderizzato solo se errore non è stringa vuota */}
+        {/* Pattern React: {condizione && <JSX>} → JSX non viene renderizzato se condizione è falsa */}
         {errore && (
           <p className="text-red-600 text-base text-center font-medium">
             {errore}
@@ -188,16 +180,16 @@ function Login() {
         {/* Bottone ACCEDI */}
         <button
           onClick={handleSubmit}
-          // disabled = il bottone non è cliccabile mentre carica
-          disabled={caricamento}
-          // opacity-70 cursor-not-allowed = feedback visivo quando disabilitato
+          disabled={caricamento} // disabilitato durante la chiamata API (evita doppi click)
+          // disabled:opacity-70 = bottone visivamente sbiadito quando disabilitato
+          // disabled:cursor-not-allowed = cursore a divieto per feedback intuitivo
           className="py-4 text-xl font-bold rounded-xl bg-[#3bb8f0] text-white hover:bg-[#2da8e0] transition-colors shadow-md disabled:opacity-70 disabled:cursor-not-allowed"
         >
-          {/* Mostriamo testo diverso in base allo stato di caricamento */}
+          {/* Testo dinamico: "Attendere..." durante il caricamento, "ACCEDI" altrimenti */}
           {caricamento ? "Attendere..." : "ACCEDI"}
         </button>
 
-        {/* Link per tornare indietro */}
+        {/* Link per tornare alla pagina iniziale */}
         <button
           onClick={() => navigate("/")}
           className="text-gray-600 text-base underline text-center hover:text-gray-800"

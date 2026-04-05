@@ -1,33 +1,44 @@
 // ============================================================
 // PrivacyPolicy.jsx — Pagina Privacy & Policy
+// Struttura: NavbarAdattiva → card con sezioni GDPR → Footer
+// Stesso stile verde di Contatti e Termini
 // ============================================================
 
+// NavbarAdattiva si adatta al tipo di utente loggato (anziano, fornitore o ospite)
 import NavbarAdattiva from "../components/NavbarAdattiva";
 import Footer from "../components/Footer";
 
 function PrivacyPolicy() {
   return (
+    // Layout a colonna: navbar → main → footer
     <div className="min-h-screen bg-[#f0f4e8] flex flex-col">
 
       <NavbarAdattiva />
 
+      {/* flex-1 = il main occupa tutto lo spazio disponibile tra navbar e footer */}
+      {/* justify-center = centra orizzontalmente la card */}
       <main className="flex-1 flex justify-center px-8 py-16">
+
+        {/* Card principale — stile identico a Contatti.jsx per coerenza visiva */}
+        {/* max-w-3xl = larghezza massima per una leggibilità ottimale del testo lungo */}
         <div
           className="w-full max-w-3xl bg-white rounded-2xl shadow-lg"
           style={{ border: "1px solid #c8dfc8", padding: "3rem 5rem" }}
         >
 
-          {/* Titolo */}
+          {/* Titolo pagina con emoji decorativa */}
           <h1
             className="text-3xl font-bold mb-10 text-center"
-            style={{ color: "#3a6b3a" }}
+            style={{ color: "#3a6b3a" }} // verde scuro — colore primario del tema
           >
             🔐 Privacy Policy
           </h1>
 
+          {/* Contenitore sezioni — gap-8 separa ogni articolo della policy */}
           <div className="flex flex-col gap-8 text-gray-700 text-base leading-relaxed">
 
-            {/* 1 */}
+            {/* ── 1. INTRODUZIONE ── */}
+            {/* Ogni sezione è un <section> semantico con titolo h2 e paragrafo */}
             <section>
               <h2 className="text-xl font-bold mb-2" style={{ color: "#5a7a5a" }}>
                 1. Introduzione
@@ -40,7 +51,7 @@ function PrivacyPolicy() {
               </p>
             </section>
 
-            {/* 2 */}
+            {/* ── 2. TITOLARE DEL TRATTAMENTO ── */}
             <section>
               <h2 className="text-xl font-bold mb-2" style={{ color: "#5a7a5a" }}>
                 2. Titolare del trattamento
@@ -48,6 +59,8 @@ function PrivacyPolicy() {
               <p>
                 Il titolare del trattamento dei dati è: <strong>Senior Care</strong>
                 <br />
+                {/* {" "} inserisce uno spazio esplicito tra il testo e il link
+                    (in JSX il whitespace inline viene collassato) */}
                 Email:{" "}
                 <a
                   href="mailto:seniorcare691@gmail.com"
@@ -59,7 +72,8 @@ function PrivacyPolicy() {
               </p>
             </section>
 
-            {/* 3 */}
+            {/* ── 3. TIPOLOGIE DI DATI RACCOLTI ── */}
+            {/* Sezione con lista puntata — list-disc = pallini | list-inside = pallini dentro il padding */}
             <section>
               <h2 className="text-xl font-bold mb-3" style={{ color: "#5a7a5a" }}>
                 3. Tipologie di dati raccolti
@@ -73,7 +87,7 @@ function PrivacyPolicy() {
               </ul>
             </section>
 
-            {/* 4 */}
+            {/* ── 4. FINALITÀ DEL TRATTAMENTO ── */}
             <section>
               <h2 className="text-xl font-bold mb-3" style={{ color: "#5a7a5a" }}>
                 4. Finalità del trattamento
@@ -87,7 +101,7 @@ function PrivacyPolicy() {
               </ul>
             </section>
 
-            {/* 5 */}
+            {/* ── 5. MODALITÀ DI TRATTAMENTO ── */}
             <section>
               <h2 className="text-xl font-bold mb-2" style={{ color: "#5a7a5a" }}>
                 5. Modalità di trattamento
@@ -98,7 +112,7 @@ function PrivacyPolicy() {
               </p>
             </section>
 
-            {/* 6 */}
+            {/* ── 6. CONSERVAZIONE DEI DATI ── */}
             <section>
               <h2 className="text-xl font-bold mb-2" style={{ color: "#5a7a5a" }}>
                 6. Conservazione dei dati
@@ -109,7 +123,8 @@ function PrivacyPolicy() {
               </p>
             </section>
 
-            {/* 7 */}
+            {/* ── 7. DIRITTI DELL'UTENTE ── */}
+            {/* Sezione con lista + link email per esercitare i diritti GDPR */}
             <section>
               <h2 className="text-xl font-bold mb-3" style={{ color: "#5a7a5a" }}>
                 7. Diritti dell'utente
@@ -121,6 +136,7 @@ function PrivacyPolicy() {
                 <li>Opporsi al trattamento</li>
                 <li>Richiedere la portabilità dei dati</li>
               </ul>
+              {/* mt-3 = spazio tra la lista e il paragrafo del contatto */}
               <p className="mt-3">
                 Per esercitare questi diritti:{" "}
                 <a
@@ -133,7 +149,7 @@ function PrivacyPolicy() {
               </p>
             </section>
 
-            {/* 8 */}
+            {/* ── 8. COOKIE ── */}
             <section>
               <h2 className="text-xl font-bold mb-2" style={{ color: "#5a7a5a" }}>
                 8. Cookie
@@ -143,7 +159,7 @@ function PrivacyPolicy() {
               </p>
             </section>
 
-            {/* 9 */}
+            {/* ── 9. MODIFICHE ALLA POLICY ── */}
             <section>
               <h2 className="text-xl font-bold mb-2" style={{ color: "#5a7a5a" }}>
                 9. Modifiche alla policy
