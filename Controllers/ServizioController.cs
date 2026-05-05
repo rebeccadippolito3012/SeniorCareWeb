@@ -70,7 +70,7 @@ namespace WebApplicationSenioCare.Controllers
             var servizio = _context.Database
                 .SqlQueryRaw<ServizioDto>("EXEC dbo.GetServizioByCodiceServizio @CodServizio", codServizioParam)
 
-                // Converte il risultato in enumerazione
+                // Avvere di continuare in c#
                 .AsEnumerable()
 
                 // Prende il primo elemento trovato oppure null se non esiste

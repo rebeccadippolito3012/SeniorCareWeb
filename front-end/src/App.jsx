@@ -19,11 +19,10 @@ import ProfiloFornitore from "./pages/ProfiloFornitore";
 import MiePrenotazioniAnziano from "./pages/MiePrenotazioniAnziano";
 import MiePrenotazioniFornitore from "./pages/MiePrenotazioniFornitore";
 
-// Pagine legali
+
 import PrivacyPolicy from "./pages/PrivacyPolicy";
 import TerminiCondizioni from "./pages/TerminiCondizioni";
 
-// Pagine navbar
 import ChiSiamo from "./pages/ChiSiamo";
 import Contatti from "./pages/Contatti";
 
@@ -33,7 +32,7 @@ import Contatti from "./pages/Contatti";
 const ProtectedRoute = ({ children }) => {
   const isLoggato = sessionStorage.getItem("loggato") === "true";
   if (!isLoggato) return <Navigate to="/login" replace />;
-  return children;
+  return children; // ad esempio la home anziano ecc...
 };
 
 // ─────────────────────────────────────────────────────────
@@ -72,7 +71,7 @@ function App() {
         {/* /prenotazioni-fornitore — lista prenotazioni ricevute dal fornitore */}
         <Route path="/prenotazioni-fornitore" element={<ProtectedRoute><MiePrenotazioniFornitore /></ProtectedRoute>} />
 
-        {/* Fallback */}
+        {/* Fallback */} //per i percorsi non definiti, reindirizza alla home
         <Route path="*" element={<Navigate to="/" replace />} />
 
       </Routes>

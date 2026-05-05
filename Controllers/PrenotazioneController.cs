@@ -162,7 +162,7 @@ namespace WebApplicationSenioCare.Controllers
 
         /*
          * Metodo che restituisce le prenotazioni (vista fornitore) ordinate per data erogazione
-         * Il fornitore con questo metodo vedrà le prenotazioni ordinate per data con il nome servizio e i dati principali del cliente che ha effettuato la prenotazione
+         * il fornitore con questo metodo vedrà le prenotazioni ordinate per data con il nome servizio e i dati principali del cliente che ha effettuato la prenotazione
          */
 
         // Definisce una rotta GET: api/Prenotazione/OrdinaPrenotazioniByDataFornitore
@@ -190,7 +190,7 @@ namespace WebApplicationSenioCare.Controllers
         }
 
 
-        /***********************    QUI INIZIANO I METODI PER LA PRENOTAZIONE PER L'UTENTE   **********************/
+       
 
         /**
          * Metodo che permette all'utente di creare una nuova prenotazione

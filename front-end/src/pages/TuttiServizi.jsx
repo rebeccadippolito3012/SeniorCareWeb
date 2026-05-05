@@ -170,7 +170,7 @@ function TuttiServizi() {
     setServizioSelezionato(null); setSuccessoMsg("");
     try {
       setServizi(await filtraServizi({
-        categoria: ricCategoria.trim() || undefined,           // undefined = non filtrato
+        categoria: ricCategoria.trim() || undefined,           // se vuoto, non inviare il parametro
         citta: ricCitta.trim() || undefined,
         tariffaMax: ricTariffaMax ? parseFloat(ricTariffaMax) : undefined,
       }));
@@ -205,7 +205,7 @@ function TuttiServizi() {
     finally { setCaricamento(false); }
   };
 
-  // ── Handlers per i bottoni di ordinamento ──
+  // ── Handlers per i bottoni di ordinamento  ordina per nuovo valore e applica l'ordinamento──
   // Aggiornano lo stato E chiamano immediatamente l'API con il nuovo valore.
   // Non si può usare direttamente lo stato aggiornato perché useState è asincrono:
   // il nuovo valore sarebbe disponibile solo al prossimo render.

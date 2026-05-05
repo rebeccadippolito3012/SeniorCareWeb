@@ -119,7 +119,7 @@ function ProfiloFornitore() {
   // ── Render del componente ──
   return (
     <div className="min-h-screen bg-[#f0f4e8] flex flex-col">
-      {/* Barra di navigazione specifica per il fornitore */}
+      {/* Barra di navigazione specifica per il fornitore, si passa il prop nomeUtente */}
       <NavbarFornitore nomeUtente={utente?.nome} />
 
       <main className="flex-1 flex flex-col items-center px-4 py-16 gap-6">

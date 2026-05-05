@@ -69,6 +69,8 @@ function NavbarFornitore({ nomeUtente: nomeUtenteProp }) {
     // z-50 = si sovrappone a tutti gli altri elementi della pagina
     // overflow-visible = necessario per mostrare il dropdown oltre i bordi della navbar
     // w-full = occupa tutta la larghezza disponibile
+    // bg-white shadow-md = stile di base con sfondo bianco e ombra
+
     <nav className="sticky top-0 z-50 bg-white shadow-md overflow-visible w-full">
 
       {/* Riga principale con tutti gli elementi affiancati */}

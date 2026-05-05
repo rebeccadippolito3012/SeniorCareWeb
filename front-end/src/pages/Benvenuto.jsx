@@ -63,7 +63,7 @@ function Benvenuto() {
           // hover:bg-[#2da8e0] = versione leggermente più scura al passaggio del mouse (feedback visivo)
           // transition-colors = la transizione di colore è animata in modo fluido (0.15s default Tailwind)
           // shadow-md = ombra media per dare profondità al bottone
-          className="py-4 text-xl font-bold rounded-xl bg-[#3bb8f0] text-white hover:bg-[#2da8e0] transition-colors shadow-md"
+          className="py-4 text-xl font-bold rounded-xl bg-green-500 text-white hover:bg-green-600 transition-colors shadow-md"
         >
           ACCEDI
         </button>

@@ -99,7 +99,7 @@ function HomeFornitore() {
             />
           </div>
 
-          {/* Didascalia sovrapposta — bg-opacity-55 = semitrasparente per non coprire troppo */}
+          {/* barra incollata in basso, larga quanto tutta l’immagine Didascalia sovrapposta — bg-opacity-55 = semitrasparente per non coprire troppo */}
           <div className="absolute bottom-0 left-0 right-0 bg-black bg-opacity-55 text-white text-center py-3 text-lg font-medium">
             {immaginiGalleria[indiceGalleria].didascalia}
           </div>

@@ -64,7 +64,7 @@ namespace WebApplicationSenioCare.Services
                 issuer: _config["Jwt:Issuer"],
                 // Specifica chi ha emesso il token, letto da appsettings.json
 
-                audience: _config["Jwt:Audience"], // Specifica chi ha emesso il token, letto da appsettings.json
+                audience: _config["Jwt:Audience"], // Specifica chi riceve il token, letto da appsettings.json
                 claims: claims,// Inserisce nel token i claims definiti prima
 
                 expires: expire, // Inserisce la data di scadenza del token

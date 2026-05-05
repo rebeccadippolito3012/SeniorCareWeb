@@ -13,7 +13,7 @@ const BASE_URL = "https://localhost:7259";
 const getAuthHeader = () => {
   const token = sessionStorage.getItem("token"); // recupera il token salvato al login
   return {
-    "Authorization": token ? `Bearer ${token}` : "", // se il token esiste, lo include come Bearer
+    "Authorization": token ? `Bearer ${token}` : "", // se il token esiste, lo include come Bearer altrimenti stringa vuota
     "Accept": "application/json"                      // indica che ci aspettiamo una risposta JSON
   };
 };
@@ -47,15 +47,15 @@ const getAuthHeaderJson = () => {
  */
 export const login = async (email, password) => {
   const response = await fetch(`${BASE_URL}/api/auth/login`, {
-    method: "POST",
+    method: "POST", // chiamata POST all'endpoint di login
     headers: { "Content-Type": "application/json" }, // nessun token ancora, non siamo loggati
     body: JSON.stringify({ email, password }),         // inviamo le credenziali come JSON
   });
-  if (!response.ok) throw new Error("Credenziali errate. Riprova."); // 401 o altri errori
-  const data = await response.json();
+  if (!response.ok) throw new Error("Credenziali errate. Riprova."); // se il server risponde con un errore (es. 401), lanciamo un'eccezione
+  const data = await response.json();     //convertiamo la risposta JSON in un oggetto JavaScript
   sessionStorage.setItem("token", data.token);   // salviamo il token JWT ricevuto
   sessionStorage.setItem("loggato", "true");     // flag per sapere che l'utente è autenticato
-  return data;
+  return data;      // restituiamo i dati ricevuti dal server (es. per usare il token immediatamente)
 };
 
 /**
@@ -112,8 +112,8 @@ export const registerUtente = async (datiForm) => {
 export const registerFornitore = async (datiForm) => {
   const response = await fetch(`${BASE_URL}/api/auth/register-fornitore`, {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(datiForm),
+    headers: { "Content-Type": "application/json" },  //body in jsons
+    body: JSON.stringify(datiForm), //tutti i datiform vengono serializzati in json
   });
   if (!response.ok) {
     try {
@@ -161,7 +161,7 @@ export const logout = async () => {
 export const getUser = async () => {
   const response = await fetch(`${BASE_URL}/api/Utente/GetUser`, {
     method: "GET",
-    headers: getAuthHeader(),
+    headers: getAuthHeader(), //dobbiamo sapere il token
   });
   if (!response.ok) throw new Error("Errore nel caricamento del profilo utente.");
   const data = await response.json();
@@ -183,7 +183,7 @@ export const getUser = async () => {
 export const updateProfilo = async (dati) => {
   const response = await fetch(`${BASE_URL}/api/Utente/UpdateProfilo`, {
     method: "PUT",
-    headers: getAuthHeaderJson(),
+    headers: getAuthHeaderJson(), //abbiamo bisogno del token e del json nel body;
     body: JSON.stringify({
       indirizzo: dati.indirizzo,
       cittaResidenza: dati.cittaResidenza,
@@ -232,11 +232,11 @@ export const getServiziFornitore = async () => {
   const response = await fetch(
     // usiamo encodeURIComponent per evitare problemi con caratteri speciali nell'URL
     `${BASE_URL}/api/Gestione/ServiziByFornitore/${encodeURIComponent(codiceFiscale)}`,
-    { method: "GET", headers: getAuthHeader() }
+    { method: "GET", headers: getAuthHeader() }      //GET con token di autenticazione
   );
   if (!response.ok) throw new Error("Errore nel caricamento dei servizi.");
-  const testo = await response.text();
-  return JSON.parse(testo);
+  const testo = await response.text();   // leggiamo come testo (come in getFornitore, per gestire encoding)
+  return JSON.parse(testo);     // convertiamo manualmente in oggetto JS
 };
 
 /**
@@ -364,7 +364,7 @@ export const getDettaglioServizio = async (codServizio) => {
     headers: getAuthHeader(),
   });
   if (!response.ok) throw new Error("Errore nel caricamento del dettaglio servizio.");
-  return await response.json();
+  return await response.json();    // convertiamo e restituiamo l'oggetto servizio
 };
 
 /**
@@ -437,17 +437,17 @@ export const getTuttiServizi = async () => {
  * @throws {Error} Se il filtraggio fallisce
  */
 export const filtraServizi = async ({ categoria, citta, tariffaMax } = {}) => {
-  const params = new URLSearchParams();
+  const params = new URLSearchParams();   // creiamo l'oggetto per la query string (inizialmente vuoto)
   // aggiungiamo ogni parametro solo se è valorizzato (evita query string con valori vuoti)
   if (categoria)  params.append("categoria", categoria);
   if (citta)      params.append("citta", citta);
   if (tariffaMax) params.append("tariffaMax", tariffaMax);
   const response = await fetch(
-    `${BASE_URL}/api/Gestione/Ricerca?${params.toString()}`,
+    `${BASE_URL}/api/Gestione/Ricerca?${params.toString()}`,  // costruiamo l'URL con i filtri nella query string
     { method: "GET", headers: getAuthHeader() }
   );
   if (!response.ok) throw new Error("Errore nel filtraggio dei servizi.");
-  return await response.json();
+  return await response.json();   // lista dei servizi filtrati
 };
 
 /**
@@ -460,9 +460,9 @@ export const filtraServizi = async ({ categoria, citta, tariffaMax } = {}) => {
  * @throws {Error} Se l'ordinamento fallisce
  */
 export const getServiziOrdinati = async (ordinaPer = "tariffa", direzione = "ASC") => {
-  const params = new URLSearchParams({ ordinaPer, direzione });
+  const params = new URLSearchParams({ ordinaPer, direzione }); // costruiamo la query string con i due parametri di ordinamento
   const response = await fetch(
-    `${BASE_URL}/api/Gestione/ServiziOrdinatiUtente?${params.toString()}`,
+    `${BASE_URL}/api/Gestione/ServiziOrdinatiUtente?${params.toString()}`,  // passiamo i parametri nell'URL
     { method: "GET", headers: getAuthHeader() }
   );
   if (!response.ok) throw new Error("Errore nell'ordinamento dei servizi.");
@@ -489,7 +489,7 @@ export const getServiziOrdinati = async (ordinaPer = "tariffa", direzione = "ASC
 export const creaPrenotazione = async (dto) => {
   const response = await fetch(`${BASE_URL}/api/Prenotazione/CreaPrenotazione`, {
     method: "POST",
-    headers: getAuthHeaderJson(),
+    headers: getAuthHeaderJson(),  // token + JSON nel body
     body: JSON.stringify({
       dataErogazione: dto.dataErogazione,
       indirizzoErogazione: dto.indirizzoErogazione,
@@ -521,7 +521,7 @@ export const getPrenotazioniUtente = async (nomeServizio = "") => {
   // aggiungiamo il filtro solo se il testo non è vuoto (trim() rimuove gli spazi)
   if (nomeServizio.trim()) params.append("nomeServizio", nomeServizio.trim());
   const response = await fetch(
-    `${BASE_URL}/api/Prenotazione/GetPrenotazioniEffettuateUtente?${params.toString()}`,
+    `${BASE_URL}/api/Prenotazione/GetPrenotazioniEffettuateUtente?${params.toString()}`,  // URL con eventuale filtro
     { method: "GET", headers: getAuthHeader() }
   );
   if (!response.ok) throw new Error("Errore nel caricamento delle prenotazioni.");
@@ -539,7 +539,7 @@ export const getPrenotazioniUtente = async (nomeServizio = "") => {
 export const ordinaPrenotazioniUtente = async (ordine = "ASC") => {
   const params = new URLSearchParams({ ordine });
   const response = await fetch(
-    `${BASE_URL}/api/Prenotazione/OrdinaPrenotazioniUtente?${params.toString()}`,
+    `${BASE_URL}/api/Prenotazione/OrdinaPrenotazioniUtente?${params.toString()}`,  // URL con il parametro ordine
     { method: "GET", headers: getAuthHeader() }
   );
   if (!response.ok) throw new Error("Errore nell'ordinamento delle prenotazioni.");

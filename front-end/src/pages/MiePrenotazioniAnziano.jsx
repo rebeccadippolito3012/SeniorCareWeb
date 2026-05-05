@@ -35,8 +35,8 @@ const getStatoConfig = (stato) => statoConfig[stato] ?? { label: `Stato ${stato}
 // ─────────────────────────────────────────────────────────
 const formatData = (iso) => {
   if (!iso) return "—";
-  const d = new Date(iso);
-  return d.toLocaleDateString("it-IT", { day: "2-digit", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit" });
+  const d = new Date(iso);  //Converte la stringa iso in un oggetto Date JavaScript
+  return d.toLocaleDateString("it-IT", { day: "2-digit", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit" });  //Converte la data in una stringa leggibile usando il formato italiano
 };
 
 function MiePrenotazioniAnziano() {
@@ -137,7 +137,7 @@ function MiePrenotazioniAnziano() {
   // new Date(dataControUtente).toISOString() converte il formato datetime-local in ISO 8601
   // ─────────────────────────────────────────────────────────
   const handleContropropostaUtente = async () => {
-    if (!dataControUtente) { setErroreAzione("Inserisci una data alternativa."); return; }
+    if (!dataControUtente) { setErroreAzione("Inserisci una data alternativa."); return; }   //Se l’utente non ha inserito una data
     setInvioAzione(true); setErroreAzione(""); setMessaggioAzione("");
     try {
       await aggiornaStatoPrenotazione({
@@ -269,7 +269,7 @@ function MiePrenotazioniAnziano() {
               flex: prenotazioneSelezionata ? "0 0 52%" : "1",
               display: "flex", flexDirection: "column", gap: "0.875rem",
             }}>
-              {/* Filtro lato client per stato: parseInt per confrontare numero con numero */}
+              {/* Filtro se nn è stato selezionato alcun stato vengono mostrate tutte se è stato selezione un stato solo quell */}
               {prenotazioni.filter(p => filtroStato === "" || p.stato === parseInt(filtroStato)).map((p) => {
                 const stato = getStatoConfig(p.stato);
                 // true se questa card è quella attualmente aperta nel pannello

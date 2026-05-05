@@ -34,7 +34,7 @@ function PrivacyPolicy() {
             🔐 Privacy Policy
           </h1>
 
-          {/* Contenitore sezioni — gap-8 separa ogni articolo della policy */}
+          {/* Contenitore sezioni — gap-8 separa ogni articolo della policy e leading relax migliora la leggibilità */}
           <div className="flex flex-col gap-8 text-gray-700 text-base leading-relaxed">
 
             {/* ── 1. INTRODUZIONE ── */}

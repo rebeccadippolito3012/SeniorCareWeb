@@ -273,8 +273,8 @@ function ServiziFornitore() {
 
           {/*
             ── COLONNA SINISTRA: griglia delle card ──
-            La larghezza si adatta: occupa tutto lo spazio se non c'è pannello,
-            oppure il 50% se il pannello è aperto.
+            se hai aperto dettaglio o nuovo servizio → metà schermo
+            altrimenti → occupa tutto
           */}
           <div style={{ flex: servizioSelezionato || modalita === "nuovo" ? "0 0 50%" : "1" }}>
 
@@ -326,9 +326,9 @@ function ServiziFornitore() {
                       }}
                       onMouseOver={(e) => {
                         if (!selezionato) {
-                          e.currentTarget.style.border = "2px solid #86b886";
-                          e.currentTarget.style.boxShadow = "0 4px 12px rgba(0,0,0,0.1)";
-                          e.currentTarget.style.transform = "translateY(-2px)";
+                          e.currentTarget.style.border = "2px solid #86b886";//verde più acceso al passaggio
+                          e.currentTarget.style.boxShadow = "0 4px 12px rgba(0,0,0,0.1)";//ombra più evidente al passaggio
+                          e.currentTarget.style.transform = "translateY(-2px)";//solleva leggermente la card al passaggio
                         }
                       }}
                       onMouseOut={(e) => {
@@ -339,7 +339,7 @@ function ServiziFornitore() {
                         }
                       }}
                     >
-                      {/* Badge categoria */}
+                      {/* Badge categoria dettagli card: categoria, nome, città, tariffa, duratas */}
                       <span style={{ display: "inline-block", backgroundColor: colori.bg, color: colori.text, fontSize: "0.7rem", fontWeight: "700", padding: "0.2rem 0.6rem", borderRadius: "999px", marginBottom: "0.75rem", textTransform: "uppercase", letterSpacing: "0.05em" }}>
                         {s.categoria}
                       </span>
